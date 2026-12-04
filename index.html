@@ -2931,7 +2931,7 @@ for(const[,k,e]of L){if(k==0){const sx=X(e.x),sy=Y(e.y);if(e.it&&e.ch){const b=M
 else{sh(sx,sy+5,9);owPut(c,owSpr(e.pal,e.dir,e.st==2?(Math.floor(tm/150)%2?1:2):0),sx-12,sy-26,e.dir==3);if(e.st==1){c.font="20px serif";c.textAlign="center";c.fillText("❗",sx,sy-30)}}}
 else if(k==1){const f=e.f,lg=LG.includes(f.id),im=owIm(f.id,f.s?1:0),sx=X(e.x),sy=Y(e.y),z=lg?46:34,b=(e.vx||e.vy)?Math.abs(Math.sin(tm/130))*3:0;sh(sx,sy+4,z/3);if(lg){c.fillStyle=`rgba(255,220,90,${.25+.15*Math.sin(tm/250)})`;c.beginPath();c.arc(sx,sy-z/3,z/1.6,0,6.3);c.fill()}
 if(im.complete&&im.naturalWidth)c.drawImage((c.imageSmoothingEnabled=true,im),sx-z/2,sy+6-z-b,z,z);else{c.fillStyle="#f55";c.beginPath();c.arc(sx,sy-10,9,0,6.3);c.fill()}c.font="bold 9px sans-serif";c.textAlign="center";c.fillStyle="#fff";c.strokeStyle="#000";c.lineWidth=2.5;c.strokeText("Lv"+f.L+(f.s?"✨":""),sx,sy-z+2);c.fillText("Lv"+f.L+(f.s?"✨":""),sx,sy-z+2)}
-else{const cs=owCs();const rd=G.ow.m||0;sh(176,181+(rd==2?10:0),9+(rd==2?3:0));owRideFx(c,rd,tm);if(cs[3]){const r=22+3*Math.sin(tm/250),g=c.createRadialGradient(176,168,4,176,168,r);g.addColorStop(0,cs[3]+"99");g.addColorStop(1,cs[3]+"00");c.fillStyle=g;c.fillRect(140,130,72,72)}owPut(c,owSpr(cs[2],OW.dir,OW.moving?(Math.floor(OW.an/140)%2?1:2):0),164,150-(rd==2?10:0)+(OW.moving?-Math.abs(Math.sin(OW.an/140))*1.5:0),OW.dir==3)}}
+else{const cs=owCs();const rd=G.ow.m||0;sh(176,181+(rd==2?10:0),9+(rd==2?3:0));owRideFx(c,rd,tm);if(cs[3]){const r=22+3*Math.sin(tm/250),g=c.createRadialGradient(176,168,4,176,168,r);g.addColorStop(0,cs[3]+"99");g.addColorStop(1,cs[3]+"00");c.fillStyle=g;c.fillRect(140,130,72,72)}owPut(c,owSpr(cs[2],OW.dir,OW.moving?(Math.floor(OW.an/140)%2?1:2):0),164,150-owRz(rd)+(OW.moving?-Math.abs(Math.sin(OW.an/140))*1.5:0),OW.dir==3)}}
 const dk=OW.dk;if(dk>0){const g=c.createRadialGradient(176,168,36,176,168,200);g.addColorStop(0,"rgba(8,16,48,"+dk*.25+")");g.addColorStop(1,"rgba(8,16,48,"+Math.min(.8,dk*1.3)+")");c.fillStyle=g;c.fillRect(0,0,352,352);c.fillStyle="#ffee88";for(let i=0;i<16;i++){const a=tm/1700+i*2.1,x=(i*77+Math.sin(a)*30+tm*.01)%352,y=(i*53+Math.cos(a*1.3)*24)%352;c.globalAlpha=.4+.4*Math.sin(tm/300+i);c.fillRect(x,y,2,2)}c.globalAlpha=1;const ss=(tm/1000)%18;if(ss<.7){c.strokeStyle="#fff";c.lineWidth=1.5;c.beginPath();c.moveTo(60+ss*300,20+ss*120);c.lineTo(40+ss*300,10+ss*120);c.stroke()}}else{for(let i=0;i<5;i++){const x=(i*91+tm*.02*(1+i%2)+Math.sin(tm/700+i)*14)%352,y=60+((i*47)%200)+Math.sin(tm/500+i*2)*10,w=Math.abs(Math.sin(tm/90+i))*3;c.fillStyle=["#ffd23c","#ff8ab8","#fff","#9cf","#f96"][i];c.fillRect(x-w,y,w,3);c.fillRect(x+1,y,w,3)}}
 if(owh(Math.floor(Date.now()/150000),0,5)<.25){c.fillStyle="rgba(20,30,60,.2)";c.fillRect(0,0,352,352);c.strokeStyle="rgba(200,225,255,.5)";c.lineWidth=1;c.beginPath();for(let i=0;i<60;i++){const x=(i*53+tm*.25)%352,y=(i*97+tm*.9)%352;c.moveTo(x,y);c.lineTo(x-2,y+9)}c.stroke()}
 const g=c.createRadialGradient(176,176,130,176,176,250);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.6)");c.fillStyle=g;c.fillRect(0,0,352,352);
@@ -2948,7 +2948,7 @@ e.tm+=dt;if(e.st==1){if(e.tm>550){e.st=2;e.tm=0}return}
 if(d<1.05){OW.lock=null;e.st=0;G.ow.d.push(e.id);STX={ow:1};trainer();return}
 const s=2.8*dt/1000,nx=e.x+dx/d*s,ny=e.y+dy/d*s;if(!OWB(owT(Math.floor(nx),Math.floor(e.y))))e.x=nx;if(!OWB(owT(Math.floor(e.x),Math.floor(ny))))e.y=ny;e.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):(dy>0?0:1);if(e.tm>2000){e.st=0;e.tt=0;OW.lock=null;OW.cd=Math.max(OW.cd,4)}}
 function owUpd(dt){const s=dt/1000,o=G.ow;OW.cd=Math.max(0,OW.cd-s);let vx=0,vy=0;if(!(OW.lock&&OW.lock.st==1)){if(OW.j){vx=OW.j.x;vy=OW.j.y}else{vx=(OW.k.r||0)-(OW.k.l||0);vy=(OW.k.d||0)-(OW.k.u||0);const m=Math.hypot(vx,vy);if(m>1){vx/=m;vy/=m}}}
-const m=Math.hypot(vx,vy);OW.moving=m>.08;if(OW.moving){OW.an+=dt;OW.dir=Math.abs(vx)>Math.abs(vy)?(vx>0?2:3):(vy>0?0:1);const k=(G.ow.m==2?5.6:4.2)*s,nx=OW.px+vx*k,ny=OW.py+vy*k;if(owFree(nx,OW.py))OW.px=nx;if(owFree(OW.px,ny))OW.py=ny;OW.px=Math.max(1,Math.min(OWN-1,OW.px));OW.py=Math.max(1,Math.min(OWN-1,OW.py))}else OW.an=0;
+const m=Math.hypot(vx,vy);OW.moving=m>.08;if(OW.moving){OW.an+=dt;OW.dir=Math.abs(vx)>Math.abs(vy)?(vx>0?2:3):(vy>0?0:1);const k=(G.ow.m==2?5.6:G.ow.m==3?5.5:4.2)*s,nx=OW.px+vx*k,ny=OW.py+vy*k;if(owFree(nx,OW.py))OW.px=nx;if(owFree(OW.px,ny))OW.py=ny;OW.px=Math.max(1,Math.min(OWN-1,OW.px));OW.py=Math.max(1,Math.min(OWN-1,OW.py))}else OW.an=0;
 o.x=OW.px;o.y=OW.py;const t=owT(Math.floor(OW.px),Math.floor(OW.py));if(t==12||t==14||t==16){OW.py+=1.1;OW.j=null;OW.js=null;owDoor(t);if(S!="world")return}if(t==18&&G.ow.m!=2){owDen();if(S!="world")return}
 for(const e of OW.E)if(e.it&&!owGone(e)&&Math.hypot(e.x-OW.px,e.y-OW.py)<.8){o.d.push(e.id);o.ic=(o.ic||0)+1;owEvt();if(e.ch){const g=3000+PL()*200;G.money+=g;$("wm").innerHTML+=`<br>📦 寶箱裡還有 $${g}！`}const q=owChk();if(q)$("wm").innerHTML+=q}
 OW.sp+=dt;if(OW.sp>600){OW.sp=0;owSpawn()}
@@ -3776,10 +3776,6 @@ const _dl=daLeave;daLeave=function(){if(DA&&DA.net&&DA.net.host)send({t:"daquit"
 function daIV(n){const v=[0,0,0,0].map(()=>rnd(22,27)),k=n>=5?2:n>=3?1:0,ix=[0,1,2,3].sort(()=>Math.random()-.5);for(let i=0;i<k;i++)v[ix[i]]=31;return v}
 // 地圖商店／道館：離開後角色站在門外，避免返回地圖時又立刻進入
 {const _d=owDoor;owDoor=function(t){const o=G.ow;if(o&&window.OW){o.x=OW.px;o.y=OW.py}return _d(t)}}
-// 騎乘抽獎
-function owRide2(){const o=G.ow=G.ow||{};o.rp=o.rp||0;const c=OWGP2*2,st=(k,n,ic,need)=>`<div class=card style="display:flex;gap:10px;align-items:center"><div style="font-size:36px">${ic}</div><div style=flex:1><b>${n}</b>　${o[k]?'<span style="color:#6c6">✅ 已解鎖</span>':'<span style="color:#f96">🔒 未解鎖</span>'}<br><small>${need}</small></div></div>`;
-return`<h3>🏇 騎乘抽獎</h3>`+st("rs","衝浪","🌊","解鎖後，隊伍中有存活的水屬性寶可夢時，可騎乘在水面上移動，前往海上小島寶箱。")+st("rf","飛行","🐉","解鎖後，隊伍中有存活的飛行屬性寶可夢時，可越過水、山、樹，移動更快。")+`<div class=card>💰 $${G.money}　每抽 $${c}<br><small>每抽：衝浪 12%／飛行 8%（已解鎖者重複抽到退還 30% 金額）。連續 ${o.rp}/10 抽沒有新技能時，第 10 抽必定解鎖尚未取得的技能。在地圖按「🚶🌊🐉 騎乘切換」即可使用。</small></div>`+bt("抽 1 次　$"+c,"owRideRoll(1)",G.money<c)+bt("抽 10 次　$"+c*10,"owRideRoll(10)",G.money<c*10)+bt("🗺️ 回到地圖","go('world')")+bt("主畫面","go('home')")}
-function owRideRoll(n){const o=G.ow=G.ow||{},c=OWGP2*2;if(G.money<c*n){M="金錢不足";return draw()}G.money-=c*n;o.rp=o.rp||0;let t="";const nm2={rs:"🌊 衝浪",rf:"🐉 飛行"};for(let i=0;i<n;i++){const miss=["rs","rf"].filter(k=>!o[k]),z=Math.random();let got=null;if(miss.length){o.rp++;if(z<.12&&!o.rs)got="rs";else if(z>=.12&&z<.2&&!o.rf)got="rf";if(!got&&o.rp>=10)got=miss[rnd(0,miss.length-1)]}if(got){o[got]=1;o.rp=0;t+=`<br>✨ <b style="color:#fc3">解鎖騎乘技能：${nm2[got]}</b>`}else{const b=Math.floor(c*.3);if(!miss.length||z<.2){G.money+=b;t+=`<br>（重複，退還 $${b}）`}else t+=`<br>……沒有抽到`}}M="🏇 抽獎結果："+t;draw()}
 // 圖鑑：極巨化分頁
 function dexX(){const own=Object.values(G.mons).filter(m=>m.da),ids=Object.keys(GMX).map(Number),have=new Set(own.map(m=>m.id));
 let h=`<div class=card>🌋 在「極巨大冒險」捕獲的寶可夢，可消耗極巨能量極巨化（最大HP×1.6，持續 1 小時）。<br>目前擁有可極巨化寶可夢 <b>${own.length}</b> 隻；超極巨化型態收集 <b>${ids.filter(i=>have.has(i)).length}/${ids.length}</b>。</div>`;
@@ -4011,6 +4007,33 @@ ST.m12={main:1,n:"第十二章：暗影共存",ch:"",ok:()=>true,cd:()=>"",S:C12
 @keyframes rdcl{0%,100%{transform:none}35%{transform:translateX(10px)}}
 @keyframes rdhf{0%,100%{filter:none}30%{filter:brightness(1.8) saturate(.6)}}
 `;document.head.appendChild(st)}
+
+// ===== 多樣化騎乘：24 種坐騎（陸行／水上／空中），地圖上顯示所騎的寶可夢 =====
+const MT=[[77,0,"R"],[128,0,"R"],[59,0,"SR"],[135,0,"SR"],[196,0,"SR"],[700,0,"SR"],[243,0,"SSR"],[248,0,"SSR"],
+ [130,1,"R"],[226,1,"R"],[131,1,"SR"],[134,1,"SR"],[350,1,"SR"],[321,1,"SSR"],[382,1,"SSR"],
+ [142,2,"R"],[330,2,"R"],[334,2,"R"],[6,2,"SR"],[149,2,"SR"],[373,2,"SR"],[384,2,"SSR"],[249,2,"SSR"],[250,2,"SSR"]];
+const MKN=["🐎 陸行（移動加快）","🌊 水上（可渡水）","☁️ 空中（可越過水、山、樹）"],MKC=[3,1,2],MRC={R:"#6cf",SR:"#c8f",SSR:"#fc3"};
+function owMo(){const o=G.ow=G.ow||{};o.mt=o.mt||[];if(!o.mg){o.mg=1;if(o.rs&&!o.mt.includes(131))o.mt.push(131);if(o.rf&&!o.mt.includes(142))o.mt.push(142)}return o}
+function owRz(rd){return rd==3?12:rd==1?9:rd==2?16:0}
+function owReloc(){if(!owFree(OW.px,OW.py))for(let r=1;r<15;r++){let f=0;for(let a=0;a<16;a++){const x=OW.px+Math.cos(a*.39)*r,y=OW.py+Math.sin(a*.39)*r;if(owFree(x,y)){OW.px=x;OW.py=y;f=1;break}}if(f)break}}
+function owMount(id){const o=owMo(),mt=MT.find(x=>x[0]==id);if(!mt||!o.mt.includes(id))return;o.ma=id;o.m=MKC[mt[1]];owReloc();owMsg(`🏇 騎乘中：<b style="color:${MRC[mt[2]]}">${N[id-1]}</b>　${MKN[mt[1]]}`);if(S=="owride")draw()}
+function owDismount(){const o=owMo();o.m=0;owReloc();owMsg("🚶 改為步行");if(S=="owride")draw()}
+owRide=function(){const o=owMo(),L=o.mt;if(!L.length){owMsg("🏇 還沒有坐騎，請到「🏇 騎乘抽獎」抽取！");return}const i=o.m?L.indexOf(o.ma):-1;if(i+1>=L.length)owDismount();else owMount(L[i+1])};
+function owMImg(id){OW.mi=OW.mi||{};if(!OW.mi[id]){const im=new Image();im.src=AU+id+".png";im.onerror=()=>{if(!im.dataset.f){im.dataset.f=1;im.src=JSD+id+".png"}};OW.mi[id]=im}return OW.mi[id]}
+{const _old=owRideFx;owRideFx=function(c,rd,tm){const o=G.ow,mt=MT.find(x=>x[0]==o.ma);if(!rd||!mt)return rd?_old(c,rd,tm):0;
+  const im=owMImg(mt[0]),w=rd==2?60:rd==1?56:52,bob=rd==2?Math.sin(tm/260)*3:rd==1?Math.sin(tm/320)*1.6:(OW.moving?Math.abs(Math.sin(OW.an/140))*2:0);
+  if(rd==2){c.fillStyle="rgba(0,0,0,.2)";c.beginPath();c.ellipse(176,200,13,4,0,0,6.3);c.fill()}
+  if(rd==1){const q=(tm/600)%1;c.strokeStyle="rgba(255,255,255,"+(.65-q*.5)+")";c.lineWidth=1.5;c.beginPath();c.ellipse(176,190,18+q*14,5+q*4,0,0,6.3);c.stroke();c.fillStyle="rgba(60,150,230,.55)";c.beginPath();c.ellipse(176,190,19,6,0,0,6.3);c.fill()}
+  if(im.complete&&im.naturalWidth){const h=w*im.naturalHeight/im.naturalWidth,yb=(rd==2?184:190)-bob;c.save();c.imageSmoothingEnabled=true;if(OW.dir==2){c.translate(352,0);c.scale(-1,1);c.drawImage(im,176-w/2,yb-h,w,h)}else c.drawImage(im,176-w/2,yb-h,w,h);c.restore()}
+  else{c.fillStyle=MRC[mt[2]];c.beginPath();c.ellipse(176,180,16,10,0,0,6.3);c.fill()}}}
+function owRide2(){const o=owMo(),c=OWGP2*2,cnt=k=>MT.filter(x=>x[1]==k).length;
+let h=`<h3>🏇 騎乘</h3><div class=card>目前：${o.m&&o.ma?`<b>${N[o.ma-1]}</b>`:"步行"}　已收集 ${o.mt.length}/${MT.length}<br><small>在地圖按「騎乘切換」會依序換乘已擁有的坐騎；也可以在這裡直接選擇。地圖上會顯示你騎的寶可夢。</small></div>`+(o.m?bt("🚶 下馬（步行）","owDismount()"):"");
+[0,1,2].forEach(k=>{const L=MT.filter(x=>x[1]==k);h+=`<div class=card style="background:#1c2540"><b>${MKN[k]}</b>　<small>${L.filter(x=>o.mt.includes(x[0])).length}/${L.length}</small></div><div style="display:flex;flex-wrap:wrap;gap:6px">`+L.map(x=>{const own=o.mt.includes(x[0]),on=o.m&&o.ma==x[0];return`<div class=card style="width:30%;margin:0;padding:4px;text-align:center;${own?"":"filter:grayscale(1) brightness(.5)"};${on?"outline:2px solid #fc3":""}">${owI(x[0],0,56)}<br><small style="color:${MRC[x[2]]}">${x[2]}</small> <small>${N[x[0]-1]}</small>${own?`<br><button style="padding:2px 6px;font-size:12px" onclick="owMount(${x[0]})">${on?"騎乘中":"騎乘"}</button>`:""}</div>`}).join("")+`</div>`});
+return h+`<div class=card>💰 $${G.money}　每抽 $${c}<br><small>機率：R 60%／SR 32%／SSR 8%，每種坐騎隨機（陸行 ${cnt(0)}、水上 ${cnt(1)}、空中 ${cnt(2)} 種）。10 連抽至少 1 隻 SR 以上。重複抽到退還 30% 金額。</small></div>`+bt("抽 1 次　$"+c,"owRideRoll(1)",G.money<c)+bt("抽 10 次　$"+c*10,"owRideRoll(10)",G.money<c*10)+bt("🗺️ 回到地圖","go('world')")+bt("主畫面","go('home')")}
+function owRideRoll(n){const o=owMo(),c=OWGP2*2;if(G.money<c*n){M="金錢不足";return draw()}G.money-=c*n;let t="",im="",hi=0;
+for(let i=0;i<n;i++){const r=Math.random()*100;let q=r<8?"SSR":r<40?"SR":"R";if(n>=10&&i==n-1&&!hi&&q=="R")q="SR";if(q!="R")hi=1;const pl=MT.filter(x=>x[2]==q),it=pl[rnd(0,pl.length-1)],nw=!o.mt.includes(it[0]);if(nw)o.mt.push(it[0]);else{const b=Math.floor(c*.3);G.money+=b}
+im+=`<span style="display:inline-block;text-align:center;margin:2px">${owI(it[0],0,n>1?54:110)}<br><small style="color:${MRC[q]}">${q}</small></span>`;t+=`<br><b style="color:${MRC[q]}">${q}</b> ${N[it[0]-1]}（${["陸行","水上","空中"][it[1]]}）${nw?"　✨新！":`　重複，退還 $${Math.floor(c*.3)}`}`}
+M="🏇 抽獎結果：<br><div style=\"background:linear-gradient(#ece8f8,#c9c1e6);border-radius:10px;padding:6px;color:#222\">"+im+"</div>"+t;draw()}
 
 draw();
 </script></body></html>
