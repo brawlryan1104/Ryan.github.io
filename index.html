@@ -3787,6 +3787,8 @@ h+=`<div class=card><b>擁有的可極巨化寶可夢</b></div>`;
 h+=own.length?own.map(m=>`<div class=card style="display:flex;align-items:center;gap:8px">${owI(m.id,m.s,56,GMX[m.id]?1:0)}<div style=flex:1><b>${N[m.id-1]}</b>${m.s?"✨":""} Lv${m.L}${GMX[m.id]?" <small style='color:#fc3'>（超極巨型態）</small>":""}<br><small>${ivTx(m)}</small></div></div>`).join(""):`<div class=card><small>還沒有。去「極巨大冒險」挑戰並捕獲吧！</small></div>`;
 h+=`<div class=card><b>超極巨化（Gmax）型態一覽</b><br><small>全彩＝已擁有；灰色＝尚未擁有</small></div><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">`+ids.map(i=>`<div class=card style="width:29%;text-align:center;padding:4px;margin:0;${have.has(i)?"":"filter:grayscale(1) brightness(.55)"}">${owI(i,0,64,1)}<br><small>${N[i-1]}</small></div>`).join("")+`</div>`;return h}
 {const _oc=owCos;owCos=function(){return bt("🏇 騎乘抽獎（解鎖衝浪／飛行）","go('owride')")+_oc()}}
+// 返回地圖時若角色仍站在店門／道館門／中心門上，往下推出門外，避免再次立刻進入
+{const _oi=owInit;owInit=function(){_oi();try{const t=owT(Math.floor(OW.px),Math.floor(OW.py));if(t==12||t==14||t==16){for(let k=1;k<6;k++){if(![12,14,16].includes(owT(Math.floor(OW.px),Math.floor(OW.py+k)))&&owFree(OW.px,OW.py+k)){OW.py+=k;break}}G.ow.x=OW.px;G.ow.y=OW.py}}catch(e){}}}
 
 // ======== 第九章：博士的最後理想（依 v19 母版）========
 JN.j26={n:"風速狗的項圈",t:"（中央研究中心・博士的私人研究室）|抽屜最底層，壓著一條舊項圈，皮革已經磨得發白，內側用細字刻著：『別走太遠。』|研究筆記的最後一頁：『若當時我能完全聽懂牠，牠就不會，在那個夜晚獨自走向同步艙。』|筆記的邊角有人用另一種筆跡寫了一行小字：『可是牠走向艙門的時候，是回頭看了你一眼的。』——沒有署名。",w:"中央研究中心・博士的私人研究室"};
