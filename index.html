@@ -4320,9 +4320,13 @@ function a3End(res){
   if(r.mode=="s"){if(r.t>g.best.s){g.best.s=Math.floor(r.t);nw="🏆 新的生存紀錄！"}}else if(res=="win")g.best.c++;
   g.rec.unshift({m:r.mode,t:Math.floor(r.t),lv:r.lv,k:r.kills,z:r.zones,n:r.name,w:res=="win"?1:0,d:new Date().toLocaleDateString()});g.rec=g.rec.slice(0,8);
   if(r.zones>0){try{const c=addCandy(Math.min(3,r.zones));if(c&&c.tot)cd="　"+c.txt}catch(e){}}
-  let gift="";if(res=="win"&&r.rift&&!g.rg[r.rift.t]){g.rg[r.rift.t]=1;try{const m=newMon(r.rift.id,Math.max(5,r.L));m.mem="通關「"+r.rift.n+"」首次獲贈";const t=G.team.length<cap();if(t)G.team.push(m.u);gift=`<br>🏅 首次通關「${r.rift.n}」獲贈紀念傳說：<b>${N[r.rift.id-1]}</b>（${t?"加入隊伍":"送到寄放區"}）`}catch(e){}}
+  if(res=="win"&&r.rift)g.rg[r.rift.t]=1;let gift="";
   r.sum=`<h3 style="margin:4px 0">${res=="win"?"🏆 通關！":res=="quit"?"🏁 結束挑戰":"💀 倒下了"}</h3>存活 ${mn}分${Math.floor(r.t%60)}秒　等級 Lv${r.lv}　擊倒 ${r.kills}　區域 ${r.zones}<br>🪙 競技點 +${coin}　💰 +$${money}${cd}${gift}<br>${nw}`;
-  save();setTimeout(()=>{A3.ph="end";a3Over(`<div class=card style="text-align:center">${r.sum}</div>`+bt("回到競技場選單","a3Menu()"))},res=="win"?600:1200)}
+  save();setTimeout(()=>{A3.ph="end";const gs=[],seen={};(r.guards||[]).forEach(q=>{if(!seen[q.id]){seen[q.id]=1;gs.push(q)}});
+    if(res=="win"&&gs.length){A3.gs=gs;a3Over(`<div class=card style="text-align:center">${r.sum}</div><div class=a3t>🎁 選擇一隻守護者帶回家</div>`+gs.map((q,i)=>`<button class=a3c style="border-color:${q.rift?"#c04aff":"#ffd34a"}" onclick="a3Take(${i})"><span class=a3i>${owI(q.id,0,44)}</span><span><b>${LG.includes(q.id)?"🌟 ":""}${N[q.id-1]}</b> ${tb(q.id)}<br><small>${q.rift?"最終傳說 Boss":"區域守護者"}・Lv${Math.max(5,r.L)}</small></span></button>`).join("")+bt("不帶走，直接回選單","a3Menu()"))}
+    else a3Over(`<div class=card style="text-align:center">${r.sum}</div>`+bt("回到競技場選單","a3Menu()"))},res=="win"?600:1200)}
+function a3Take(i){const q=A3.gs[i],r=A3.run;if(!q||!r||r.took)return;r.took=1;let t="";try{const m=newMon(q.id,Math.max(5,r.L));m.mem="3D競技場通關・帶回守護者";const ok=G.team.length<cap();if(ok)G.team.push(m.u);t=`<br>🏅 帶回了 <b>${N[q.id-1]}</b>（${ok?"加入隊伍":"送到寄放區"}）`;save()}catch(e){}
+  a3Over(`<div class=card style="text-align:center">${r.sum}${t}</div>`+bt("回到競技場選單","a3Menu()"))}
 // ---------- 招式發射 ----------
 function a3Near(x,z,mx,ex){const r=A3.run;let b=null,bd=mx*mx;for(const e of r.E){if(e.dead||(ex&&ex.includes(e)))continue;const d=(e.x-x)*(e.x-x)+(e.z-z)*(e.z-z);if(d<bd){bd=d;b=e}}return b}
 function a3Fire(s,t){
@@ -4400,7 +4404,7 @@ function a3Boss(e,dt,d,ux,uz,dmgC){const r=A3.run,p=r.p,ph2=e.hp<e.mx*.5;
   e.y+=(a3H(e.x,e.z)-e.y)*Math.min(1,dt*10)}
 function a3BossDown(e){const r=A3.run;r.EP.length=0;r.TG=r.TG.filter(t=>t.side!="e");for(const o of r.E)if(o!==e&&!o.dead){o.hp=0;o.dead=1;a3Part(o.x,o.y+1,o.z,6,TC[o.types[0]],4,.6);r.GM.push({x:o.x,z:o.z,y:o.y,v:3,k:"x"})}
   for(let i=0;i<10;i++)r.GM.push({x:e.x+(Math.random()-.5)*5,z:e.z+(Math.random()-.5)*5,y:e.y,v:14,k:"x"});for(let i=0;i<6;i++)r.GM.push({x:e.x+(Math.random()-.5)*5,z:e.z+(Math.random()-.5)*5,y:e.y,v:4,k:"c"});
-  r.boss=null;r.zones++;r.shake=.7;r.flash=.5;
+  r.boss=null;r.zones++;r.shake=.7;r.flash=.5;(r.guards=r.guards||[]).push({id:e.id,rift:!!e.rift});
   if(e.rift){a3End("win");return}
   r.phase="bond";r.bondT=1.4;a3Ban("🏆 守護者被擊倒！",2.4)}
 // ---------- 彈道／陷阱／拾取 ----------
@@ -4682,7 +4686,7 @@ function a3S(){
   const rec=g.rec.length?g.rec.map(x=>`<small>${x.d}　${x.m=="c"?"經典":"生存"}　${x.n}　${Math.floor(x.t/60)}分${x.t%60}秒　Lv${x.lv}　擊倒${x.k}${x.w?" 🏆通關":""}</small>`).join("<br>"):"<small>還沒有紀錄</small>";
   const lg=Object.keys(g.rg).length;
   return`<h3>🌐 3D 倖存競技場</h3><div class=card><small>3D 地形有高低差，可以跳躍、二段跳、閃避。夥伴會自動攻擊，你負責走位、閃避與選擇強化。<br>
-• <b>屬性相剋</b>：招式對敵人的屬性有倍率，敵人也會用屬性打你<br>• <b>天氣與地形</b>：下雨水系增強、沙暴地面／岩石增強；水面、沙地、岩地、冰面也有加成<br>• <b>升級三選一</b>：新招式、招式強化、進化招式、道具<br>• <b>羈絆</b>：擊敗守護者後，把兩招融合成一格同時發射<br>• <b>可破壞地面</b>：震地、天降、守護者的重擊會留下彈坑<br>• 經典：5 個區域各有守護者，最後挑戰「傳說裂隙」（首次通關各屬性送紀念傳說）　生存：無限輪迴，比存活時間</small></div>
+• <b>屬性相剋</b>：招式對敵人的屬性有倍率，敵人也會用屬性打你<br>• <b>天氣與地形</b>：下雨水系增強、沙暴地面／岩石增強；水面、沙地、岩地、冰面也有加成<br>• <b>升級三選一</b>：新招式、招式強化、進化招式、道具<br>• <b>羈絆</b>：擊敗守護者後，把兩招融合成一格同時發射<br>• <b>可破壞地面</b>：震地、天降、守護者的重擊會留下彈坑<br>• 經典：5 個區域各有守護者，最後挑戰「傳說裂隙」（通關後可從擊敗的守護者中選一隻帶回家）　生存：無限輪迴，比存活時間</small></div>
 <div class=card><b>🪙 競技點：${g.coin}</b>　<small>最佳生存 ${Math.floor(g.best.s/60)}分${g.best.s%60}秒　經典通關 ${g.best.c} 次　裂隙首通 ${lg}/18</small></div>
 <h4>本次出戰夥伴（隨機）</h4>${team}<h4>選擇模式</h4>
 <div class=card style="display:flex;gap:8px">${bt("⚔️ 經典（區域＋傳說裂隙）","a3Mode('c')",0,A3.mode=="c"?"pri":"")}${bt("♾️ 生存（無限輪迴）","a3Mode('s')",0,A3.mode=="s"?"pri":"")}</div>
