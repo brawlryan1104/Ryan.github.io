@@ -4144,5 +4144,39 @@ win=function(){const r=B&&B.rare,x=_win.apply(this,arguments);
  return x};
 }
 
+// ======== 能量系統：飛行/游泳耗能，走路/對戰回復 ========
+const ENR={fly:1.6,surf:.8,walk:.5};
+function enGet(){const o=G.ow;if(o.en==null||isNaN(o.en))o.en=100;return o.en}
+function enFee(){return 1000+30*(G.team&&G.team.length?topL():1)}
+function enEmpty(){
+  const o=G.ow,fee=enFee();
+  if(G.money>=fee){G.money-=fee;o.en=60;owMsg("⚡ 能量耗盡！自動支付補給費 <b>$"+fee+"</b>，能量恢復到 60%。<br><small>（走路或對戰可回復能量）</small>");return}
+  o.en=30;G.team.forEach(u=>{if(G.mons[u])G.mons[u].hp=0});
+  o.m=0;try{owReloc()}catch(e){}
+  owMsg("💀 能量耗盡，又付不出補給費 $"+fee+"…隊伍全員力竭倒下！<br>已被送回地面，請到健康中心治療。");
+}
+const _owUpd_en=owUpd;
+owUpd=function(dt){
+  const r=_owUpd_en.apply(this,arguments);
+  try{if(S=="world"&&G.ow){const o=G.ow,s=dt/1000;let e=enGet();
+    if(OW.moving){const m=o.m|0;
+      if(m==2)e-=ENR.fly*s;else if(m==1)e-=ENR.surf*s;else e=Math.min(100,e+ENR.walk*s)}
+    o.en=Math.max(0,Math.min(100,e));
+    if(o.en<=0&&(o.m==1||o.m==2))enEmpty();
+    else if(o.en<=15&&(o.m==1||o.m==2)&&!OW.enw){OW.enw=1;owMsg("⚠️ 能量不足 15%！快落地走路或對戰回復，否則將被強制收費。")}
+    if(o.en>20)OW.enw=0}}catch(e){}
+  return r};
+function enBattle(){try{if(G.ow)G.ow.en=Math.min(100,enGet()+8)}catch(e){}}
+const _win_en=win;win=function(){enBattle();return _win_en.apply(this,arguments)};
+const _lose_en=lose;lose=function(){enBattle();return _lose_en.apply(this,arguments)};
+const _owDraw_en=owDraw;
+owDraw=function(tm){
+  _owDraw_en.apply(this,arguments);
+  try{if(!G.ow)return;const c=OW.cx,e=enGet(),w=84,x=6,y=312;
+    c.fillStyle="rgba(10,16,30,.7)";c.fillRect(x-2,y-12,w+4,24);
+    c.font="10px sans-serif";c.textAlign="left";c.fillStyle=e<=15?"#ff6b6b":"#e8ecf8";c.fillText("⚡ 能量 "+Math.round(e)+"%",x,y-2);
+    c.fillStyle="#333a50";c.fillRect(x,y+2,w,6);
+    c.fillStyle=e>50?"#5fd36b":e>20?"#f2c14e":"#ff5a5a";c.fillRect(x,y+2,Math.round(w*e/100),6)}catch(e){}};
+
 draw();
 </script></body></html>
