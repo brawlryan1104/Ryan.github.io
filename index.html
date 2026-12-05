@@ -4022,7 +4022,8 @@ const OWQ={"f1": "data:image/webp;base64,UklGRpYoAABXRUJQVlA4WAoAAAAQAAAAggAAjQA
 {
 const QX=[["qm1","白黑禮服·凜","SR"],["qm2","漆黑刺客·夜","R"],["qm3","銀灰軍師·霜","SR"],["qm4","深藍學徒·潮","R"],["qm5","淡藍法師·璃","SR"],["qm6","粉櫻少年·櫻","R"],["qf1","紅薔薇·緋","SR"],["qf2","蔚藍海姬·海","SR"]];
 const QL=["f1","f2","f3","f4","f5","m1","m2","m3","m4","m5"];
-QX.forEach(x=>{OWIMG[x[0]]=OWQ[x[0]];if(!OWCS.some(c=>c[4]==x[0]))OWCS.push([x[1],x[2],["#ffffff","#8888cc","#444466","#cccccc","#f2c9a0","","q:"+x[0]],x[2]=="SR"?"#c08aff":0,x[0]])});
+// 額外8個Q版：改為NPC用，不進抽獎／角色清單
+QX.forEach(x=>{OWIMG[x[0]]=OWQ[x[0]]});
 // 既有 10 位角色也配上 Q 版
 OWCS.forEach(c=>{if(QL.includes(c[4])){c[2][6]="q:"+c[4]}});
 const QI={};
