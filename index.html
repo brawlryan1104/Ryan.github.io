@@ -4275,7 +4275,7 @@ function a3Opts(t){return t==1?{burn:1}:t==5?{slow:1}:t==7?{psn:1}:t==4?{stun:1}
 const a3Stage=id=>{let i=id,s=0;while(EV[i-1]){i--;s++}return s};
 function a3Pool(r){const Z=a3Zone(r),k=Z.n;if(!r.pc||r.pc.k!=k){const all=ALL.filter(id=>!LG.includes(id)&&ty(id).some(t=>Z.ts.includes(t)));r.pc={k,l:all.map(id=>[id,a3Stage(id)])}}return r.pc.l}
 function a3PickId(r){const L=a3Pool(r),mx=Math.floor(r.t/160)+Math.floor(r.zi/2),c=L.filter(x=>x[1]<=mx);const q=c.length?c:L;return q[Math.floor(Math.random()*q.length)][0]}
-function a3Mk(r,id,role,x,z,o){o=o||{};const t=ty(id),roleM={m:1,s:.75,c:1.2,h:.9,z:1.5,u:1.1,B:1}[role]||1,scale=(.7+r.a/80)*(1+r.zt/95+r.zi*.45+r.loop*1.2)*(1+r.t/420),hp=48*scale*roleM*(o.hpM||1),st=a3Stage(id);
+function a3Mk(r,id,role,x,z,o){o=o||{};const t=ty(id),roleM={m:1,s:.75,c:1.2,h:.9,z:1.5,u:1.1,B:1}[role]||1,scale=(.7+r.a/80)*(1+r.zt/95+r.zi*.45+r.loop*1.2)*(1+r.t/420),hp=58*scale*roleM*(o.hpM||1),st=a3Stage(id);
   return{id,role,x,z,y:a3H(x,z),hp,mx:hp,r:o.r||.7,sz:o.sz||(2+st*.35),sp:(o.sp||(role=="c"?2.6:role=="s"?2.1:role=="z"?2.2:role=="h"?2.4:3))*(.95+Math.random()*.25)*1.05,types:t,fly:t.includes(9),eid:++r.id2,ft:1+Math.random()*2,hf:0,elite:o.elite||0,sg:Math.random()<.5?1:-1,cc:2,hc:2,sc:4}}
 function a3Hurt(d,t,from){const r=A3.run,p=r.p;if(p.inv>0||p.dash>0||r.over||r.ultT>0)return;let m=eff(t,r.types);if(m==0)m=.5;d*=m;
   if(p.sh>0){p.sh--;p.inv=.5;a3Tx(p.x,p.y+2.4,p.z,"護盾！","#8cf");a3Part(p.x,p.y+1,p.z,10,"#8cf",4,.5,0);return}
@@ -4357,13 +4357,13 @@ function a3Ult(){const r=A3.run;if(!r||r.pause||r.over||r.ult<100)return;r.ult=0
   const d=r.a*(1.8+r.lv*.13)*r.atk*a3WMul(r,t)*6;for(const e of r.E)if(!e.dead&&Math.hypot(e.x-p.x,e.z-p.z)<R)a3Hit(e,d*(e.boss?.5:1),t,Object.assign({kb:1,fx:p.x,fz:p.z},a3Opts(t)));r.EP.length=0;a3Dig(p.x,p.z,5,.8)}
 // ---------- 敵人 ----------
 function a3Shoot(e,ang,sp,d,n,spr){const r=A3.run;for(let i=0;i<n;i++){const a=ang+(i-(n-1)/2)*spr;r.EP.push({x:e.x,y:e.y+.9,z:e.z,vx:Math.sin(a)*sp,vz:Math.cos(a)*sp,d,ty:e.types[0],t:0,life:3.2,r:.5,c:TC[e.types[0]]})}}
-const a3ED=r=>Math.min(1,.6+r.t/90)*r.p.mx*.056*(1+r.t/260+r.zi*.1+r.loop*.2);
+const a3ED=r=>Math.min(1,.6+r.t/90)*r.p.mx*.063*(1+r.t/260+r.zi*.1+r.loop*.2);
 function a3SpawnOne(r,role,x,z,o){const p=r.p;if(x==null){const a=Math.random()*6.283,d=17+Math.random()*5;x=Math.max(4,Math.min(A3N*2-4,p.x+Math.sin(a)*d));z=Math.max(4,Math.min(A3N*2-4,p.z+Math.cos(a)*d))}
   if(!role){const zt=r.zt+r.zi*30,w=[["m",60],["s",zt>18?18:0],["c",zt>32?12:0],["h",zt>45?7:0],["z",zt>55?6:0],["u",zt>70?6:0]],tot=w.reduce((a,b)=>a+b[1],0);let q=Math.random()*tot;role="m";for(const[k,v]of w){if(q<v){role=k;break}q-=v}}
   o=o||{};if(!o.elite&&Math.random()<.03+.01*r.zi){o.elite=1;o.hpM=(o.hpM||1)*3.2}
   const e=a3Mk(r,a3PickId(r),role,x,z,o);if(o.elite)e.sz*=1.4;r.E.push(e);return e}
 function a3Enemies(dt){
-  const r=A3.run,p=r.p,E=r.E;r.sh=E.filter(e=>e.role=="z"&&!e.dead);const dmgC=Math.max(5,Math.min(1,.6+r.t/90)*p.mx*.062*(1+r.t/260+r.zi*.12+r.loop*.2));
+  const r=A3.run,p=r.p,E=r.E;r.sh=E.filter(e=>e.role=="z"&&!e.dead);const dmgC=Math.max(5,Math.min(1,.6+r.t/90)*p.mx*.07*(1+r.t/260+r.zi*.12+r.loop*.2));
   for(const e of E){if(e.dead)continue;if(e.hf>0)e.hf-=dt;
     if(e.burn>0){e.burn-=dt;e.hp-=e.bd*dt}if(e.psn>0){e.psn-=dt;e.hp-=e.pd*dt}if(e.hp<=0&&!e.dead){a3Kill(e);continue}
     if(e.stun>0){e.stun-=dt;continue}
@@ -4384,17 +4384,18 @@ function a3Enemies(dt){
   r.E=E.filter(e=>!e.dead)}
 // ---------- 守護者／傳說 ----------
 function a3SpawnBoss(r,rift){const Z=a3Zone(r);let id;
-  if(rift){id=r.rift.id}else{const c=ALL.filter(i=>!LG.includes(i)&&ty(i).some(t=>Z.ts.includes(t))&&!EV[i-1]).sort((a,b)=>B0(b)-B0(a)).slice(0,12);id=c[Math.floor(Math.random()*c.length)]}
+  let lg=0;if(rift){id=r.rift.id}else if(r.zi>=3||r.loop>=1){let c=LG.filter(i=>i>0&&ty(i).some(t=>Z.ts.includes(t)));if(!c.length)c=LG.filter(i=>i>0);id=c[Math.floor(Math.random()*c.length)];lg=1}else{const c=ALL.filter(i=>!LG.includes(i)&&ty(i).some(t=>Z.ts.includes(t))&&!EV[i-1]).sort((a,b)=>B0(b)-B0(a)).slice(0,12);id=c[Math.floor(Math.random()*c.length)]}
   const p=r.p,a=Math.random()*6.283,x=Math.max(8,Math.min(A3N*2-8,p.x+Math.sin(a)*14)),z=Math.max(8,Math.min(A3N*2-8,p.z+Math.cos(a)*14));
-  const e=a3Mk(r,id,"B",x,z,{hpM:rift?170:85,sz:rift?6.2:5,r:rift?2.2:1.8,sp:2.1});e.boss=1;e.rift=!!rift;e.ai=2;e.step=0;e.fly=false;r.boss=e;r.E.push(e);r.phase=rift?"rift":"boss";r.ult=Math.min(100,r.ult+25);
+  const e=a3Mk(r,id,"B",x,z,{hpM:rift?320:lg?130:105,sz:rift?6.2:5,r:rift?2.2:1.8,sp:2.1});e.boss=1;e.rift=!!rift;e.ai=2;e.step=0;e.fly=false;r.boss=e;r.E.push(e);r.phase=rift?"rift":"boss";r.ult=Math.min(100,r.ult+25);
   a3Ban((rift?"⚠️ 傳說現身：":"⚠️ 區域守護者：")+N[id-1],3.2);r.shake=.5}
 function a3Boss(e,dt,d,ux,uz,dmgC){const r=A3.run,p=r.p,ph2=e.hp<e.mx*.5;
   if(e.cs=="t"){e.ct-=dt;if(e.ct<=0){e.cs="d";e.ct=.6}}else if(e.cs=="d"){e.ct-=dt;e.x=Math.max(3,Math.min(A3N*2-3,e.x+e.dx*15*dt));e.z=Math.max(3,Math.min(A3N*2-3,e.z+e.dz*15*dt));if(d<e.r+.8&&p.y<e.y+e.sz*.7)a3Hurt(dmgC*1.8,e.types[0]);if(e.ct<=0){e.cs=0;e.ai=1.2}}
   else{const sp=e.sp*(e.slow>0?.5:1)*(ph2?1.25:1);if(e.slow>0)e.slow-=dt;if(d>4){e.x+=ux*sp*dt;e.z+=uz*sp*dt}if(d<e.r+.8&&p.y<e.y+e.sz*.7)a3Hurt(dmgC*1.3,e.types[0]);
-    e.ai-=dt;if(e.ai<=0){e.ai=(e.rift?(ph2?1.5:2.2):(ph2?1.9:2.8));const s=e.step++%4,t0=e.types[0],ed=a3ED(r);
+    e.ai-=dt;if(e.ai<=0){e.ai=(e.rift?(e.hp<e.mx*.25?1.0:ph2?1.3:2):(ph2?1.8:2.6));const s=e.step++%(e.rift?5:4),t0=e.types[0],ed=a3ED(r)*(e.rift?1.3:1);
       if(s==0){r.TG.push({side:"e",x:p.x,z:p.z,r:e.rift?3.6:3.2,t:0,tm:1.05,d:ed*2.2,ty:t0,dig:.9});if(ph2)r.TG.push({side:"e",x:p.x+(Math.random()-.5)*8,z:p.z+(Math.random()-.5)*8,r:3,t:0,tm:1.25,d:ed*2.2,ty:t0,dig:.6})}
       else if(s==1){a3Shoot(e,Math.atan2(p.x-e.x,p.z-e.z),9,ed,e.rift?11:7,.28)}
       else if(s==2){if(e.rift){for(let i=0;i<5;i++)r.TG.push({side:"e",x:p.x+(Math.random()-.5)*14,z:p.z+(Math.random()-.5)*14,r:2.6,t:0,tm:.9+i*.18,d:ed*2,ty:t0,dig:.5})}else for(let i=0;i<3;i++)a3SpawnOne(r,null,e.x+(Math.random()-.5)*5,e.z+(Math.random()-.5)*5,{hpM:.6})}
+      else if(s==4){a3Shoot(e,r.t*2,7.5,ed*.8,16,.3927);for(let i=0;i<3;i++)r.TG.push({side:"e",x:p.x+(Math.random()-.5)*10,z:p.z+(Math.random()-.5)*10,r:2.8,t:0,tm:1+i*.2,d:ed*2.2,ty:t0,dig:.6})}
       else{e.cs="t";e.ct=.9;e.dx=ux;e.dz=uz}}}
   e.y+=(a3H(e.x,e.z)-e.y)*Math.min(1,dt*10)}
 function a3BossDown(e){const r=A3.run;r.EP.length=0;r.TG=r.TG.filter(t=>t.side!="e");for(const o of r.E)if(o!==e&&!o.dead){o.hp=0;o.dead=1;a3Part(o.x,o.y+1,o.z,6,TC[o.types[0]],4,.6);r.GM.push({x:o.x,z:o.z,y:o.y,v:3,k:"x"})}
