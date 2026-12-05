@@ -2990,7 +2990,7 @@ const u=m==1?has(2):m==2?has(14):0;owMsg(m?(m==1?"🌊 衝浪中，騎乘：":"�
 function owDen(){const o=G.ow;o.dn=o.dn||{};const k=Math.floor(OW.px)+","+Math.floor(OW.py),w=18e5-(Date.now()-(o.dn[k]||0));if(w>0){if(OW.lastDen!=k)owMsg(`🌋 洞窟的光暫時熄滅了（約 ${Math.ceil(w/6e4)} 分鐘後恢復）`);OW.lastDen=k;return}OW.lastDen=k;if(!G.team.some(u=>G.mons[u].hp>0)){owMsg("隊伍全部瀕死，先去寶可夢中心吧");return}
 o.dn[k]=Date.now();OW.j=OW.js=null;const L=Math.min(LM,avgL()+12+rnd(0,4)),st=Math.min(5,1+Math.floor(PL()/80)),f=mk(evo(pick(ALL),L),L);f.bm=(2+st*1.6)*.81*.85*1.21;f.dm=(1.3+st*.1)*.81*.85*1.21;f.rb=1;bst(f,1);f.hp=mh(f);const A=[];for(let i=0;i<3;i++){const l=Math.min(LM,avgL()+2),a=mk(evo(pick(ALL),l),l);a.al=1;a.on=["小光","阿岩","風鈴"][i];a.hp=mh(a);A.push(a)}
 owRaidStart(f,A,st);return;if(B){B.rd=1;B.hid=1;B.ally=A;B.log.push(`🌋 極巨洞窟！${"★".repeat(st)} 極巨${N[f.id-1]}出現了！`);B.log.push("🤝 "+A.map(nm).join("、")+" 前來助陣！");draw()}}
-function owRaidWin(){const f=B.foes[B.foes.length-1],m=newMon(f.id,f.dl||f.L,f.s);m.da=1;if(f.iv)m.iv=f.iv.slice();m.hp=mh(m);const t=G.team.length<cap();if(t)G.team.push(m.u);const n=rnd(1,3);G.items.mx=(G.items.mx||0)+n;G.ow.rc=(G.ow.rc||0)+1;cnt("cap");B.log.push(`🌋 極巨大冒險成功！${N[f.id-1]}被你收服了（${t?"加入隊伍":"送到寄放區"}）`,`⚡ 獲得極巨能量 ×${n}`)}
+function owRaidWin(){const f=B.foes[B.foes.length-1],m=newMon(f.id,f.dl||f.L,f.s);m.da=1;G.sx=G.sx||{};G.sx.dyn=(G.sx.dyn||0)+1;if(f.iv)m.iv=f.iv.slice();m.hp=mh(m);const t=G.team.length<cap();if(t)G.team.push(m.u);const n=rnd(1,3);G.items.mx=(G.items.mx||0)+n;G.ow.rc=(G.ow.rc||0)+1;cnt("cap");B.log.push(`🌋 極巨大冒險成功！${N[f.id-1]}被你收服了（${t?"加入隊伍":"送到寄放區"}）`,`⚡ 獲得極巨能量 ×${n}`)}
 function owUse(u){const m=G.mons[u];if(!m||!m.da||(G.items.mx||0)<1)return;G.items.mx--;m.dx=Date.now()+36e5;m.hp=mh(m);draw()}
 function owDx(){const n=G.items.mx||0,now=Date.now();return`<h3>⚡ 極巨化</h3><div class=card>極巨能量 ×${n}<br><small>使用後 1 小時內極巨化：最大HP×1.6、名稱帶「極巨」、戰鬥圖像放大發光。極巨能量由地圖上的🌋極巨洞窟通關獲得（1～3顆）。<br>只有從極巨大冒險獲得的寶可夢才能使用極巨能量。</small></div>`+(G.team.some(u=>G.mons[u].da)?"":"<div class=card>隊伍中沒有從極巨大冒險獲得的寶可夢。</div>")+G.team.filter(u=>G.mons[u].da).map(u=>{const m=G.mons[u],on=m.dx>now;return`<div class=card style="display:flex;align-items:center;gap:8px"><span style="position:relative;display:inline-block;isolation:isolate">${on?dxAura("c"):""}${igx(m,`style="width:${on?72:52}px;height:${on?72:52}px;object-fit:contain;${on?"filter:drop-shadow(0 0 8px #ff2a4d)":""}"`)}</span><div style="flex:1"><b>${nm(m)}</b> Lv${m.L}<br><small>${on?"剩餘 "+Math.ceil((m.dx-now)/6e4)+" 分鐘":"—"}</small></div>`+bt(on?"續用":"使用",`owUse('${u}')`,n<1)+`</div>`}).join("")+bt("返回地圖","go('world')")}
 function world(){G.ow=G.ow||{};const[l,x,n]=owPg();return`<h3>🗺️ 開放世界</h3><div class=card style="padding:6px"><canvas id=wc width=704 height=704 style="width:100%;display:block;image-rendering:pixelated;border-radius:4px;touch-action:none"></canvas><div class=log id=wm style="margin-top:6px;min-height:22px">按住螢幕拖曳搖桿移動。碰到野生寶可夢開戰；🌋紫紅光柱是極巨洞窟（每座30分鐘可挑戰）；海上小島有寶箱，需衝浪或飛行才到得了。</div><div class=chips style="margin:6px 0 0"><span class="chip gold" id=wi>💰 $${G.money}</span><span class=chip>🎖️ Lv${l}（${x}/${n}）</span><span class=chip>${stTxt()}</span></div></div><div class=btns>`+bt("🚶🌊🐉 騎乘切換","owRide()")+bt("🌐 3D競技場","go('a3')")+bt("🏇 騎乘抽獎","go('owride')")+bt("👕 服裝／抽獎","go('owcos')")+bt("⚡ 極巨化","go('owdx')")+(G.xk&&G.xk.k4?bt("🗼 試煉之塔","OW.ret=1;tower()"):"")+bt("🗝️ 隱藏地點／深淵","go('areas')")+bt("🏠 傳回城鎮","G.ow.x=G.ow.y=OWN/2+.5;draw()")+bt("主畫面","go('home')")+`</div>`}
@@ -3241,7 +3241,7 @@ if(DA.after=="b"){DA.after=0;DA.ev=0;daBattle()}else{daNext();draw()}}
 function daOre(n){const g=daG();g.ore+=n;g.rec.ore+=n;return n}
 function owRun(){if(R&&R.da){if(!confirm("要放棄本次極巨大冒險嗎？\n放棄後不會保留進度，也沒有極礦石。"))return;const g=daG();g.rec.runs++;g.rec.fails++;g.rec.last={ok:0,s:DA?DA.s:0};if(DA&&DA.net&&DA.net.host)send({t:"dalose",s:DA.s});R=null;DA=null;M="已放棄本次極巨大冒險。";go("da");return}R=null;go("world")}
 function daFail(){{const g=daG();g.rec.runs++;g.rec.fails++;g.rec.last={ok:0,s:DA?DA.s:0}}const n=daOre(Math.max(1,(DA.s-1)*2)*(DA.end?2:1));if(DA.caught&&DA.caught.length){if(DA.net&&DA.net.host)send({t:"dafin",c:DA.net.gc});DA.failRes=1;DA.ph="result";R=null;M=`挑戰失敗……獲得極礦石 ×${n}`;go("da");return}if(DA&&DA.net&&DA.net.host)send({t:"dalose",s:DA.s});R=null;DA=null;M=`挑戰失敗……獲得極礦石 ×${n}`;go("da")}
-function daTake(i){const g=daG(),e=DA.caught[i];let txt="";if(e){const m=newMon(e.id,e.L,e.s);m.da=1;m.iv=e.iv.slice();m.hp=mh(m);const t=G.team.length<cap();if(t)G.team.push(m.u);if(e.lg){g.lg[e.id]=1;g.pos=g.pos.filter(x=>x!=e.id)}txt=`${N[e.id-1]}${e.s?"（✨色違）":""}${t?"加入隊伍":"送到寄放區"}　`}const lf=DA.caught.filter((c,j)=>j!=i),al=DA.party.slice(1).filter(p=>!p.dead||1);lf.forEach((c,j)=>{if(al[j]&&!(c.lg))txt+=`${al[j].n}帶走了${N[c.id-1]}　`});const lgE=DA.caught.find(x=>x.lg);if((!e||!e.lg)&&lgE&&!g.lg[lgE.id]&&g.pos.length<3&&!g.pos.includes(lgE.id)){g.pos.push(lgE.id);txt+="已請研究員記下傳說位置　"}const fr=DA.failRes,n=DA.end||fr?0:rnd(10,12),mx=DA.end||fr?0:rnd(1,3);if(n)daOre(n);if(!DA.end&&!fr){g.clr++;G.items.mx=(G.items.mx||0)+mx}if(!fr){const g2=daG();g2.rec.runs++;g2.rec.wins++;g2.rec.last={ok:1,s:4,got:e?e.id:0}}M=`${txt}${n?"極礦石 ×"+n:""}${mx?"　極巨能量 ×"+mx:""}`;DA=null;draw()}
+function daTake(i){const g=daG(),e=DA.caught[i];let txt="";if(e){const m=newMon(e.id,e.L,e.s);m.da=1;G.sx=G.sx||{};G.sx.dyn=(G.sx.dyn||0)+1;m.iv=e.iv.slice();m.hp=mh(m);const t=G.team.length<cap();if(t)G.team.push(m.u);if(e.lg){g.lg[e.id]=1;g.pos=g.pos.filter(x=>x!=e.id)}txt=`${N[e.id-1]}${e.s?"（✨色違）":""}${t?"加入隊伍":"送到寄放區"}　`}const lf=DA.caught.filter((c,j)=>j!=i),al=DA.party.slice(1).filter(p=>!p.dead||1);lf.forEach((c,j)=>{if(al[j]&&!(c.lg))txt+=`${al[j].n}帶走了${N[c.id-1]}　`});const lgE=DA.caught.find(x=>x.lg);if((!e||!e.lg)&&lgE&&!g.lg[lgE.id]&&g.pos.length<3&&!g.pos.includes(lgE.id)){g.pos.push(lgE.id);txt+="已請研究員記下傳說位置　"}const fr=DA.failRes,n=DA.end||fr?0:rnd(10,12),mx=DA.end||fr?0:rnd(1,3);if(n)daOre(n);if(!DA.end&&!fr){g.clr++;G.items.mx=(G.items.mx||0)+mx}if(!fr){const g2=daG();g2.rec.runs++;g2.rec.wins++;g2.rec.last={ok:1,s:4,got:e?e.id:0}}M=`${txt}${n?"極礦石 ×"+n:""}${mx?"　極巨能量 ×"+mx:""}`;DA=null;draw()}
 function daBuy(i){const g=daG(),it=DAS[i];if(g.ore<it[1])return;const k=it[2];if(k=="pos"){if(g.pos.length>=3){M="位置記錄已滿（最多3隻）";return draw()}g.pos.push(LG[rnd(0,LG.length-1)]);M="夏科婭告訴了你一隻傳說寶可夢的位置"}else if(k=="c"){G.items.c++;M="獲得神奇糖果"}else if(k=="m"){G.balls.m=(G.balls.m||0)+1;M="獲得大師球"}else{G.x=G.x||{};G.x[k]=(G.x[k]||0)+1;M="兌換成功："+XI[k][0]}g.ore-=it[1];draw()}
 function daS(){const g=daG(),h3=x=>`<h3>🌋 極巨大冒險　${x}</h3>`,mini=m=>`<div class=card style="display:flex;align-items:center;gap:8px">${owI(m.id,0,64)}<div style=flex:1><b>${nm(m)}</b> Lv${m.L}　${ty(m.id).map(tyb).join("")}<br><small>HP ${mh(m)}　攻 ${sa(m,3)}　防 ${sa(m,5)}　速 ${sa(m,7)}　特性：無（本遊戲沒有特性系統）</small><br><small>${mvs(m).filter(v=>v[2]>0).slice(0,4).map(v=>`${tyb(v[1])}${v[0]}（威力${v[2]}・PP${ppM(v)}）`).join("<br>")}</small></div>`;
 if(DA&&DA.guest&&(DA.ph=="wait"||!["route","result","pick"].includes(DA.ph)))return"<h3>🌋 極巨大冒險（好友連線）</h3><div class=card>"+(DA.vr||"等待主機…")+"</div>"+bt("離開","daLeave()");
@@ -3345,7 +3345,7 @@ function owAct(i){if(DA&&DA.guest){send({t:"dacmd",i,dx:DA.gdx?1:0});DA.gdx=0;DA
 function owCheer(k){const r=R,c=[30,30,55][k];if(r.busy||r.ch<c)return;r.ch-=c;r.busy=1;r.ph="cmd";r.log.push(["📣 攻擊加油！隊伍攻擊提升！","🛡️ 防禦加油！受到的傷害減少！","💚 回復加油！隊伍恢復體力！"][k]);if(k==0)r.atkB=3;if(k==1)r.defB=3;if(k==2)r.p.forEach(p=>{if(!p.dead)p.hp=Math.min(p.mx,p.hp+Math.floor(p.mx*.4))});r.q=[];owAl();draw();setTimeout(owPlay,700)}
 function owDmx(){if(DA&&DA.guest){if(DA.gdx||R.p[0].dm>0)return;DA.gdx=1;const p=R.p[0];p.dm=3;p.hp*=2;p.mx*=2;R.ph="mv";draw();return}const r=R,me=r.p[r.act];if(r.busy||r.dmU||me.dead)return;r.dmU=1;me.dm=3;me.hp*=2;me.mx*=2;r.log.push(`🔥 ${me.n}極巨化了！`);r.ph="mv";r.fx.dx=1;draw();r.fx={}}
 function owBall(){const r=R;if(!r||r.ph!="catch"||r.busy)return;if(r.da){r.busy=1;r.ph="throw";r.fx={ball:1};draw();setTimeout(()=>{if(R===r)daBall()},3500);return}if(r.balls<1)return;const ok=Math.random()<.55+(4-(r.balls-1))*.07;r.busy=1;r.ph="throw";r.fx={ball:1,bf:ok?0:1};draw();setTimeout(()=>{if(R!==r)return;r.busy=0;r.ph="catch";owBall2(ok)},3500)}
-function owBall2(ok){const r=R;r.fx={};r.balls--;const f=r.b.m;if(ok){const m=newMon(f.id,f.dl||f.L,f.s);m.da=1;if(f.iv)m.iv=f.iv.slice();m.hp=mh(m);const t=G.team.length<cap();if(t)G.team.push(m.u);r.log.push(`🎉 捕捉成功！${N[f.id-1]}（${t?"加入隊伍":"送到寄放區"}）`);cnt("cap");owRew()}else{r.log.push("極巨球被掙脫了！");if(r.balls<1){r.log.push(`${N[f.id-1]}逃走了……`);owRew()}}draw()}
+function owBall2(ok){const r=R;r.fx={};r.balls--;const f=r.b.m;if(ok){const m=newMon(f.id,f.dl||f.L,f.s);m.da=1;G.sx=G.sx||{};G.sx.dyn=(G.sx.dyn||0)+1;if(f.iv)m.iv=f.iv.slice();m.hp=mh(m);const t=G.team.length<cap();if(t)G.team.push(m.u);r.log.push(`🎉 捕捉成功！${N[f.id-1]}（${t?"加入隊伍":"送到寄放區"}）`);cnt("cap");owRew()}else{r.log.push("極巨球被掙脫了！");if(r.balls<1){r.log.push(`${N[f.id-1]}逃走了……`);owRew()}}draw()}
 function owRew(){const r=R,n=rnd(1,3),st=r.b.st,g=avgL()*300*st,cd=addCandy(1);G.items.mx=(G.items.mx||0)+n;G.money+=g;owXp(6000+st*1000);G.ow.rc=(G.ow.rc||0)+1;r.ph="end";r.log.push(`🎁 極巨能量 ×${n}　$${g}`+(cd.tot?"　"+cd.txt:""))}
 function owRaidUi(){const r=R,b=r.b,me=r.p[r.act],pc=p=>`<div class=pm><i style="${hb(p.n+p.m.id,p.hp/p.mx*100)};background:${p.hp/p.mx<.25?"#e44":"#4c4"}"></i></div>`;
 let h=owScene(r,b,me,pc);
@@ -4113,7 +4113,7 @@ OW.sc={};
 const mig=()=>{const o=G.ow;if(!o)return;o.cs=(o.cs||[]).filter(i=>OWCS[i]&&OWCS[i].k0);if(!(OWCS[o.o]&&OWCS[o.o].k0)&&o.cs.length)o.o=o.cs[0];if(o.cs.length)o.starter=1};
 const _ii=owInit;owInit=function(){if(G.ow)mig();return _ii.apply(this,arguments)};
 // 任務服裝改為獎金
-const RW=[30000,60000,40000,80000];
+var RW=[30000,60000,40000,80000];
 owChk=function(){const o=G.ow;let t="";o.mq=o.mq||{};OWMS.forEach((m,i)=>{if((o[m[0]]||0)>=m[1]&&!o.mq[i]){o.mq[i]=1;G.money+=RW[i];t+=`<br>🎽 任務達成「${m[3]}」！獲得 $${RW[i]}`}});if((o.kt||0)>=10&&!o.rs){o.rs=1;t+="<br>🌊 任務達成：解鎖「衝浪」！"}if(PL()>=60&&!o.rf){o.rf=1;t+="<br>🐉 任務達成：解鎖「飛行」！"}return t};
 const _c=owCos;
 owCos=function(){mig();let h=_c();const o=G.ow;o.mq=o.mq||{};
@@ -4138,7 +4138,7 @@ trainer=function(){const e=OW&&OW.rareE;if(!e)return _tr.apply(this,arguments);O
   const L=Math.min(LM,top+rnd(12,18)),x=mk(id,L);x.bm=(x.bm||1)*1.3;x.dm=(x.dm||1)*1.2;x.iv=rIV(1);x.hp=mh(x);f.push(x)}
  start("trainer",f,"✨精緻訓練家・"+e.rn+"（傳說隊伍）");if(B){B.rare=e.rn;B.rareId=e.id}};
 const _win=win;
-win=function(){const r=B&&B.rare,x=_win.apply(this,arguments);
+win=function(){const r=B&&B.rare,x=_win.apply(this,arguments);if(r&&G.ow){G.sx=G.sx||{};G.sx.rare=(G.sx.rare||0)+1;G.ow.rare=(G.ow.rare||0)+1}
  if(r&&B&&!B.rg){B.rg=1;const pool=LG.filter(i=>!LOCK(i)),own=new Set(Object.values(G.mons).map(m=>m.id)),np=pool.filter(i=>!own.has(i)),id=pick(np.length?np:pool,()=>1),L=Math.max(5,top3?top3():topL()),m=newMon(id,L,0);m.mem="擊敗精緻訓練家「"+r+"」獲贈";m.sg=1;const t=G.team.length<cap();if(t)G.team.push(m.u);
   const dd=rnd(2,4);G.ow.rr=G.ow.rr||{};G.ow.rr[B.rareId]=Date.now()+dd*864e5;B.log.push("🏅 "+r+"：「你……贏了。這隻夥伴，請你帶著。」");B.log.push("🗺️ "+r+"揮揮手離開了。大約 "+dd+" 天後，會在地圖上別的地方再度現身。");B.log.push("🎁 獲得紀念傳說 "+N[id-1]+" Lv"+L+"（"+(t?"加入隊伍":"送到寄放區")+"）🏅")}
  return x};
@@ -4150,7 +4150,7 @@ function enGet(){const o=G.ow;if(o.en==null||isNaN(o.en))o.en=100;return o.en}
 function enFee(){return 1000+30*(G.team&&G.team.length?topL():1)}
 function enEmpty(){
   const o=G.ow,fee=enFee();
-  if(G.money>=fee){G.money-=fee;o.en=60;owMsg("⚡ 能量耗盡！自動支付補給費 <b>$"+fee+"</b>，能量恢復到 60%。<br><small>（走路或對戰可回復能量）</small>");return}
+  if(G.money>=fee){G.money-=fee;o.en=60;G.sx=G.sx||{};G.sx.enpay=(G.sx.enpay||0)+1;owMsg("⚡ 能量耗盡！自動支付補給費 <b>$"+fee+"</b>，能量恢復到 60%。<br><small>（走路或對戰可回復能量）</small>");return}
   o.en=30;G.team.forEach(u=>{if(G.mons[u])G.mons[u].hp=0});
   o.m=0;try{owReloc()}catch(e){}
   owMsg("💀 能量耗盡，又付不出補給費 $"+fee+"…隊伍全員力竭倒下！<br>已被送回地面，請到健康中心治療。");
@@ -4159,7 +4159,7 @@ const _owUpd_en=owUpd;
 owUpd=function(dt){
   const r=_owUpd_en.apply(this,arguments);
   try{if(S=="world"&&G.ow){const o=G.ow,s=dt/1000;let e=enGet();
-    if(OW.moving){const m=o.m|0;
+    if(OW.moving){const m=o.m|0;{const k=m==2?'fly':m==1?'surf':'walk',ok=m==2?'fs':m==1?'ss':'ws';OW.ta=OW.ta||{};OW.ta[k]=(OW.ta[k]||0)+s;if(OW.ta[k]>=1){const n=Math.floor(OW.ta[k]);OW.ta[k]-=n;G.sx=G.sx||{};G.sx[k]=(G.sx[k]||0)+n;o[ok]=(o[ok]||0)+n}}
       if(m==2)e-=ENR.fly*s;else if(m==1)e-=ENR.surf*s;else e=Math.min(100,e+ENR.walk*s)}
     o.en=Math.max(0,Math.min(100,e));
     if(o.en<=0&&(o.m==1||o.m==2))enEmpty();
@@ -4313,8 +4313,9 @@ function a3Start(mode,m){
   r.pend=Math.min(5,up.st||0);r.lv=1+r.pend;
   a3Ban((mode=="c"?"區域 1・":"生存・")+A3Z[0].n,3);a3Cam(r);A3.ph="run";A3.ov.innerHTML="";A3.ov.style.display="none";if(!A3.raf){A3.lt=performance.now();A3.raf=requestAnimationFrame(a3Loop)}}
 function a3Weather(r){r.wi=Math.floor(Math.random()*A3W.length);r.wt=0;r.wtm=36+Math.random()*16;const w=A3W[r.wi];a3Ban(w.ic+" "+w.n+"：「"+w.up.map(t=>TY[t]).join("/")+"」招式增強"+(w.dn.length?"、「"+w.dn.map(t=>TY[t]).join("/")+"」減弱":""),2.8)}
+function a3Inc(k,n){G.sx=G.sx||{};G.sx[k]=(G.sx[k]||0)+(n||1)}
 function a3End(res){
-  const r=A3.run;if(!r||r.over)return;r.over=res;const g=a3Up(),mn=Math.floor(r.t/60);
+  const r=A3.run;if(!r||r.over)return;r.over=res;a3Inc('a3run');a3Inc('a3kill',r.kills);if(res=='win')a3Inc('a3win');const g=a3Up(),mn=Math.floor(r.t/60);
   const coin=Math.floor(r.kills*.35+r.t*.4+r.zones*45+(res=="win"?250:0)),money=Math.floor((r.coins*18+coin*12)*(1+r.L/60));
   g.coin+=coin;G.money+=money;g.runs++;g.kills+=r.kills;let cd="",nw="";
   if(r.mode=="s"){if(r.t>g.best.s){g.best.s=Math.floor(r.t);nw="🏆 新的生存紀錄！"}}else if(res=="win")g.best.c++;
@@ -4356,7 +4357,7 @@ function a3Cool(s){return A3CD[s.sh]*(.9+s.pw/250)*s.cdm}
 function a3Range(s){return s.sh=="cone"?5.4:s.sh=="ring"?6:s.sh=="chain"?12:s.sh=="quake"||s.sh=="rain"?14:16}
 function a3Slots(dt){const r=A3.run;for(const s of r.SL){s.cd-=dt;if(s.cd>0)continue;const rg=Math.max(a3Range(s),s.fuse?a3Range(s.fuse):0),t=a3Near(r.p.x,r.p.z,rg);if(!t)continue;s.cd=a3Cool(s)*(s.fuse?1.25:1);a3Fire(s,t);if(s.fuse)a3Fire(s.fuse,t)}}
 // ---------- 大招 ----------
-function a3Ult(){const r=A3.run;if(!r||r.pause||r.over||r.ult<100)return;r.ult=0;const p=r.p,t=r.types[0],R=15;r.ultT=1.1;p.inv=1.2;r.flash=.5;r.shake=.6;
+function a3Ult(){const r=A3.run;if(!r||r.pause||r.over||r.ult<100)return;r.ult=0;a3Inc('a3ult');const p=r.p,t=r.types[0],R=15;r.ultT=1.1;p.inv=1.2;r.flash=.5;r.shake=.6;
   r.FX.push({k:"ring",x:p.x,z:p.z,r:R,t:0,m:.9,c:TC[t],y:p.y,big:1});a3Part(p.x,p.y+1,p.z,60,TC[t],12,1.2,0);a3Ban("⚡ 終極招式！",1.6);
   const d=r.a*(1.8+r.lv*.13)*r.atk*a3WMul(r,t)*6;for(const e of r.E)if(!e.dead&&Math.hypot(e.x-p.x,e.z-p.z)<R)a3Hit(e,d*(e.boss?.5:1),t,Object.assign({kb:1,fx:p.x,fz:p.z},a3Opts(t)));r.EP.length=0;a3Dig(p.x,p.z,5,.8)}
 // ---------- 敵人 ----------
@@ -4404,7 +4405,7 @@ function a3Boss(e,dt,d,ux,uz,dmgC){const r=A3.run,p=r.p,ph2=e.hp<e.mx*.5;
   e.y+=(a3H(e.x,e.z)-e.y)*Math.min(1,dt*10)}
 function a3BossDown(e){const r=A3.run;r.EP.length=0;r.TG=r.TG.filter(t=>t.side!="e");for(const o of r.E)if(o!==e&&!o.dead){o.hp=0;o.dead=1;a3Part(o.x,o.y+1,o.z,6,TC[o.types[0]],4,.6);r.GM.push({x:o.x,z:o.z,y:o.y,v:3,k:"x"})}
   for(let i=0;i<10;i++)r.GM.push({x:e.x+(Math.random()-.5)*5,z:e.z+(Math.random()-.5)*5,y:e.y,v:14,k:"x"});for(let i=0;i<6;i++)r.GM.push({x:e.x+(Math.random()-.5)*5,z:e.z+(Math.random()-.5)*5,y:e.y,v:4,k:"c"});
-  r.boss=null;r.zones++;r.shake=.7;r.flash=.5;(r.guards=r.guards||[]).push({id:e.id,rift:!!e.rift});
+  r.boss=null;r.zones++;r.shake=.7;r.flash=.5;a3Inc('a3boss');if(LG.includes(e.id))a3Inc('a3lg');(r.guards=r.guards||[]).push({id:e.id,rift:!!e.rift});
   if(e.rift){a3End("win");return}
   r.phase="bond";r.bondT=1.4;a3Ban("🏆 守護者被擊倒！",2.4)}
 // ---------- 彈道／陷阱／拾取 ----------
@@ -4707,6 +4708,45 @@ window.addEventListener("blur",()=>{if(A3)A3.k={}});
 .a3pz{position:absolute;left:auto;right:8px;top:62px;width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:rgba(20,28,50,.55);color:#fff;margin:0;padding:0;z-index:3}`;document.head.appendChild(st)}
 // 入口按鈕
 {const _h=home;home=function(){const h=_h.apply(this,arguments);return G.team.length?h+bt("🌐 3D倖存競技場","go('a3')"):h}}
+
+// ======== 新增任務：配合新系統（3D競技場／能量與騎乘／極巨／精緻NPC／服裝角色）========
+{
+const sx=k=>(G.sx||{})[k]||0,ow=k=>(G.ow||{})[k]||0,up=()=>Object.values(((G.a3||{}).up)||{}).reduce((a,b)=>a+b,0);
+// 每日任務（從全部池子隨機抽 5 個）
+DQ.push(["a3run","挑戰 3D 倖存競技場",1,2],["a3kill","在 3D 競技場擊倒敵人",80,250],["a3boss","在 3D 競技場擊倒守護者",1,2],["a3ult","在 3D 競技場施放終極招式",1,3],
+ ["fly","在地圖上飛行（秒）",15,45],["surf","在地圖上游泳（秒）",15,45],["walk","在地圖上步行（秒）",60,150],["dyn","捕獲極巨寶可夢",1,2],["owroll","抽地圖角色／服裝",1,3]);
+// 長期任務
+LT.push(
+ ["a3run","挑戰 3D 競技場",()=>sx("a3run"),[1,10,30,100]],
+ ["a3win","3D 競技場通關",()=>sx("a3win"),[1,5,20,50]],
+ ["a3boss","3D 競技場擊倒守護者",()=>sx("a3boss"),[3,15,50,150]],
+ ["a3lg","3D 競技場擊倒傳說守護者",()=>sx("a3lg"),[1,5,20,60]],
+ ["a3kill","3D 競技場擊倒敵人",()=>sx("a3kill"),[200,1000,5000,20000]],
+ ["a3ult","3D 競技場施放終極招式",()=>sx("a3ult"),[5,30,100,400]],
+ ["a3surv","生存模式最佳存活（分鐘）",()=>Math.floor((((G.a3||{}).best)||{s:0}).s/60),[3,6,10,15,20]],
+ ["a3rift","通關不同屬性的傳說裂隙",()=>Object.keys((G.a3||{}).rg||{}).length,[1,6,12,18]],
+ ["a3up","競技場永久強化總等級",()=>up(),[5,15,30,50]],
+ ["fly","地圖飛行總時間（秒）",()=>sx("fly"),[60,300,1200,3600]],
+ ["surf","地圖游泳總時間（秒）",()=>sx("surf"),[60,300,1200,3600]],
+ ["walk","地圖步行總時間（秒）",()=>sx("walk"),[300,1800,7200,21600]],
+ ["enpay","能量耗盡支付補給費",()=>sx("enpay"),[1,5,20,50]],
+ ["dyn","捕獲極巨寶可夢（累計）",()=>sx("dyn"),[1,5,20,60]],
+ ["dynown","持有不同種類的極巨寶可夢",()=>new Set(Object.values(G.mons).filter(m=>m.da).map(m=>m.id)).size,[1,5,15,40]],
+ ["rare","擊敗精緻訓練家",()=>sx("rare"),[1,3,10,30]],
+ ["mem","持有紀念寶可夢",()=>Object.values(G.mons).filter(m=>m.mem).length,[1,3,10,25]],
+ ["owcs","擁有地圖角色",()=>(ow("cs")||[]).length,[3,6,10,16]],
+ ["owex","擁有專屬服裝",()=>Object.keys(ow("xs")||{}).length,[1,5,10,16]],
+ ["owroll","地圖角色／服裝抽獎",()=>sx("owroll"),[1,10,50,200]],
+ ["wkt","地圖擊敗訓練家",()=>ow("kt"),[20,80,200,500]],
+ ["wic","地圖收集道具球",()=>ow("ic"),[30,100,300,800]],
+ ["story","完成劇情章節",()=>Object.values(G.st||{}).filter(x=>x&&x.d).length,[1,5,10,20]]
+);
+// 地圖任務（獎金，可在地圖選單的服裝頁查看）
+OWMS.push(["kt",200,0,"擊敗200名訓練家"],["kt",500,0,"擊敗500名訓練家"],["ic",300,0,"收集300個道具球"],["fs",300,0,"飛行累計300秒"],["ss",300,0,"游泳累計300秒"],["ws",1800,0,"步行累計30分鐘"],["rare",1,0,"擊敗1名精緻訓練家"],["rare",5,0,"擊敗5名精緻訓練家"]);
+RW.push(100000,250000,120000,60000,60000,80000,150000,400000);
+// 圖鑑類：抽獎次數計入
+const _owr=owRoll;owRoll=function(n){const b=(G.ow||{}).os?((G.ow.os||[]).length+(G.ow.xs||[]).length+(G.ow.cs||[]).length):0,m0=G.money,r=_owr.apply(this,arguments);if(G.money<m0){G.sx=G.sx||{};G.sx.owroll=(G.sx.owroll||0)+(n||1)}return r};
+}
 
 draw();
 </script></body></html>
