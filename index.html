@@ -4953,9 +4953,9 @@ function o3Pre(dt){if(S!="world"||!O3.hv)return;const s=dt/1000;let jx=0,jy=0;
   const sy=Math.sin(O3.yaw),cy=Math.cos(O3.yaw);let mx=cy*jx+sy*jy,my=-sy*jx+cy*jy;const m=Math.hypot(mx,my),k=O3.sneak?.45:1;
   if(m>.08){OW.j={x:mx*k,y:my*k};O3.fx=mx/m;O3.fy=my/m}else OW.j=null;OW.js=null;
   // 野生寶可夢：靠近就警戒並追擊（潛行時距離縮短）
-  const rad=O3.sneak?2.6:5.2;for(const w of OW.W){const d=Math.hypot(w.x-OW.px,w.y-OW.py);const lg=LG.includes(w.f.id);
+  const rad=O3.sneak?1.7:3.4;for(const w of OW.W){const d=Math.hypot(w.x-OW.px,w.y-OW.py);const lg=LG.includes(w.f.id);
     if(!w.al&&d<rad&&G.ow.m!=2&&Math.random()<dt*.0012*(lg?.6:1)){w.al=1;w.f.al=1}
-    if(w.al&&G.ow.m!=2){const sp=lg?2.9:2.4,dx=OW.px-w.x,dy=OW.py-w.y,L=Math.hypot(dx,dy)||1;w.vx=dx/L*sp;w.vy=dy/L*sp;w.t=900;if(d>13)w.al=0}
+    if(w.al&&G.ow.m!=2){const sp=lg?2.3:1.8,dx=OW.px-w.x,dy=OW.py-w.y,L=Math.hypot(dx,dy)||1;w.vx=dx/L*sp;w.vy=dy/L*sp;w.t=900;if(d>8)w.al=0}
     else if(w.al&&G.ow.m==2){w.al=0}}
   if(O3.tg&&(!OW.W.includes(O3.tg)||Math.hypot(O3.tg.x-OW.px,O3.tg.y-OW.py)>16))O3.tg=null;
   if(!O3.tg){const n=o3Near(9);if(n)O3.tg=n}}
@@ -5062,7 +5062,7 @@ function o3Obj(c,k,a,t,night,sky,fe){const o={},o2={},fog=sky.fog,W=O3W;
   else if(k==10){const tx=a&1023,ty=a>>10,x=tx+.5,z=ty+.5,gy=o3G(x,z);o3P(x,gy,z,o);o3P(x,gy+7,z,o2);if(o.z<0||o2.z<0)return;const w=.9*o.k,gr=c.createLinearGradient(0,o2.y,0,o.y);gr.addColorStop(0,"rgba(255,70,190,0)");gr.addColorStop(1,"rgba(255,90,200,.75)");c.fillStyle=gr;c.fillRect(o.x-w,o2.y,w*2,o.y-o2.y);c.fillStyle="rgba(255,200,240,.55)";c.fillRect(o.x-w*.3,o2.y,w*.6,o.y-o2.y);c.strokeStyle="rgba(255,120,210,.7)";c.lineWidth=2;c.beginPath();c.ellipse(o.x,o.y,w*1.6,w*.6,0,0,6.283);c.stroke()}
   else if(k==12){const tx=a&1023,ty=a>>10,h1=owh(tx,ty,44),x=tx+.5+(owh(tx,ty,42)-.5)*.6,z=ty+.5+(owh(tx,ty,43)-.5)*.6;o3P(x,o3G(x,z),z,o);if(o.z<0)return;const s=(.2+h1*.3)*o.k;o3Shadow(c,x,z,.35,.2);c.fillStyle="#8a8f9a";c.beginPath();c.moveTo(o.x-s,o.y);c.lineTo(o.x-s*.7,o.y-s*.9);c.lineTo(o.x+s*.2,o.y-s*1.2);c.lineTo(o.x+s,o.y-s*.4);c.lineTo(o.x+s*.9,o.y);c.closePath();c.fill();c.fillStyle="rgba(255,255,255,.2)";c.beginPath();c.moveTo(o.x-s*.7,o.y-s*.9);c.lineTo(o.x+s*.2,o.y-s*1.2);c.lineTo(o.x,o.y-s*.5);c.closePath();c.fill()}
   else if(k==13){const tx=a&1023,ty=a>>10,x=tx+.5,z=ty+.5;o3P(x,o3G(x,z),z,o);if(o.z<0)return;const s=.22*o.k,gl=.5+.5*Math.sin(t*2+tx);c.fillStyle="rgba(190,120,255,"+(.2+.2*gl)+")";c.beginPath();c.arc(o.x,o.y-s,s*2,0,6.283);c.fill();c.fillStyle="#b57cff";c.beginPath();c.moveTo(o.x,o.y-s*2.8);c.lineTo(o.x+s*.7,o.y);c.lineTo(o.x-s*.7,o.y);c.closePath();c.fill();c.fillStyle="#e4c8ff";c.beginPath();c.moveTo(o.x,o.y-s*2.8);c.lineTo(o.x+s*.2,o.y);c.lineTo(o.x-s*.4,o.y);c.closePath();c.fill()}
-  else if(k==5){const e=a,gy=o3G(e.x,e.y);o3Shadow(c,e.x,e.y,.45,.3);const fc=e.dir==3?[-1,0]:e.dir==2?[1,0]:e.dir==1?[0,-1]:[0,1],fr=o3Face(fc[0],fc[1]),spr=owSpr(e.pal,fr[0],e.st==2?(Math.floor(t*7)%2?1:2):0);const art=o3Npc(e,e.st==2&&Math.floor(t*6)%2);
+  else if(k==5){const e=a,gy=o3G(e.x,e.y);o3Shadow(c,e.x,e.y,.45,.3);const fc=e.dir==3?[-1,0]:e.dir==2?[1,0]:e.dir==1?[0,-1]:[0,1],fr=o3Face(fc[0],fc[1]),spr=owSpr(e.pal,fr[0],e.st==2?(Math.floor(t*7)%2?1:2):0);const art=e.rare?o3Npc(e,e.st==2&&Math.floor(t*6)%2):null;
     if(e.rare){o3P(e.x,gy+.7,e.y,o);if(o.z>0){const g=c.createRadialGradient(o.x,o.y,0,o.x,o.y,1.1*o.k);g.addColorStop(0,"rgba(255,220,90,.5)");g.addColorStop(1,"rgba(255,220,90,0)");c.fillStyle=g;c.beginPath();c.arc(o.x,o.y,1.1*o.k,0,6.283);c.fill()}}
     if(art&&art.complete&&art.naturalWidth){const q={};o3P(e.x,gy,e.y,q);if(q.z>0){const h=1.35*q.k,w=h*art.naturalWidth/art.naturalHeight,fl=(e.st==2?(OW.px<e.x):(e.dir==3));c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';if(fl){c.save();c.translate(q.x,0);c.scale(-1,1);c.drawImage(art,-w/2,q.y-h,w,h);c.restore()}else c.drawImage(art,q.x-w/2,q.y-h,w,h)}}else o3Sprite(c,spr,e.x,gy,e.y,1.25,fr[1]);if(e.st==1){o3P(e.x,gy+1.7,e.y,o);if(o.z>0){c.font=Math.max(10,.7*o.k)+"px serif";c.textAlign="center";c.fillText("❗",o.x,o.y)}}}
   else if(k==9){const e=a,gy=o3G(e.x,e.y),b=Math.sin(t*3+e.id)*.1;o3Shadow(c,e.x,e.y,.35,.25);
@@ -5415,7 +5415,7 @@ function o3Decor(c,a,t,night,fog){const tx=a&1023,ty=a>>10,h1=owh(tx,ty,41),x=tx
 // ===== v101：訓練家在野外即時對戰（隨機派出、換人需花錢）=====
 function o3SwCost(){const b=O3.fb,m=b&&G.mons[b.u];return m?(50+5*m.L)*(b.tr?1:3):0}
 {const _s=o3Swap;o3Swap=function(u){const b=O3.fb;if(b){const m=G.mons[u];if(!m||m.hp<=0||b.u==u)return;if(b.swc>0){o3Toast("換人冷卻中…");return}const c=o3SwCost();if(G.money<c){o3Toast("金錢不足！換人需要 $"+c);return}G.money-=c;cnt("swap");owMsg(`💰 花費 $${c} 換人`)}return _s(u)}}
-{const _t=trainer;trainer=function(){if(S=="world"&&O3.hv&&STX&&STX.ow&&!OW.rareE&&!O3.fb&&G.team.some(u=>G.mons[u].hp>0)){STX=null;const top=topL(),n=rnd(1,3),f=[];for(let i=0;i<n;i++){const L=Math.max(2,top+rnd(-3,1));const x=mk(evo(pick(ALL),L),L);bst(x,0);f.push(x)}tbStart(f,TN[rnd(0,5)]);return}return _t.apply(this,arguments)}}
+{const _t=trainer;trainer=function(){if(S=="world"&&O3.hv&&!OW.rareE&&!O3.fb&&G.team.some(u=>G.mons[u].hp>0)){STX=null;const top=topL(),n=rnd(1,3),f=[];for(let i=0;i<n;i++){const L=Math.max(2,top+rnd(-3,1));const x=mk(evo(pick(ALL),L),L);bst(x,0);f.push(x)}tbStart(f,TN[rnd(0,5)]);return}return _t.apply(this,arguments)}}
 function tbStart(f,meta){const d=OW.px,a=OW.py;let x=OW.px-Math.sin(O3.yaw)*5,y=OW.py-Math.cos(O3.yaw)*5;for(let k=0;k<6&&(OWB(owT(Math.floor(x),Math.floor(y)))||owT(Math.floor(x),Math.floor(y))==3);k++){x=OW.px+(x-OW.px)*.7;y=OW.py+(y-OW.py)*.7}
   const w={f:f[0],x,y,a:0,vx:0,vy:0,t:99999,tr:1,al:1};OW.W.push(w);const al=G.team.filter(u=>G.mons[u].hp>0);O3.cu=al[Math.floor(Math.random()*al.length)];
   const s0=G.sta;G.sta=Math.max(1,G.sta||1);OW.cd=0;fbStart(w);G.sta=s0;const b=O3.fb;if(!b){return}
@@ -5435,13 +5435,17 @@ function tbStart(f,meta){const d=OW.px,a=OW.py;let x=OW.px-Math.sin(O3.yaw)*5,y=
 {const _o=o3Out;o3Out=function(){_o();if(!O3.out)O3.cp.stay=0;else O3.cp.stay=0}}
 {const _e=fbEnd;fbEnd=function(w){_e(w);if(!O3.out)O3.cp.stay=0}}
 {const _t=trainer;trainer=function(){O3.rE=OW&&OW.rareE;return _t.apply(this,arguments)}}
-{const _s=start;start=function(k,f,meta){if(S=="world"&&O3.hv&&O3.fb&&STX&&STX.ow&&(k=="wild"||k=="trainer")){STX=null;OW.cd=3;return}if(S=="world"&&O3.hv&&!O3.fb&&STX&&STX.ow&&(k=="wild"||k=="trainer")&&G.team.some(u=>G.mons[u].hp>0)){STX=null;
+{const _s=start;start=function(k,f,meta){if(S=="world"&&O3.hv&&O3.fb&&(k=="wild"||k=="trainer")){STX=null;OW.cd=3;return}if(S=="world"&&O3.hv&&!O3.fb&&(k=="wild"||k=="trainer")&&G.team.some(u=>G.mons[u].hp>0)){STX=null;
     if(k=="wild"){let x=OW.px-Math.sin(O3.yaw)*4,y=OW.py-Math.cos(O3.yaw)*4;for(let i=0;i<6&&(OWB(owT(Math.floor(x),Math.floor(y)))||owT(Math.floor(x),Math.floor(y))==3);i++){x=OW.px+(x-OW.px)*.7;y=OW.py+(y-OW.py)*.7}const w={f:f[0],x,y,a:0,vx:0,vy:0,t:99999,al:1};OW.W.push(w);OW.cd=0;fbStart(w);return}
     const rare=meta&&String(meta).indexOf("精緻訓練家")>=0?O3.rE:null;O3.rE=null;tbStart(f,meta,rare);return}
   return _s.apply(this,arguments)}}
 {const _ts=tbStart;tbStart=function(f,meta,rare){_ts(f,meta);if(O3.fb&&O3.fb.tr&&rare){O3.fb.tr.rare=rare}}}
 {const _w=fbWin;fbWin=function(b){const last=b.tr&&!b.tr.q.length,r=b.tr&&b.tr.rare;_w(b);if(last&&r){try{G.sx=G.sx||{};G.sx.rare=(G.sx.rare||0)+1;G.ow.rare=(G.ow.rare||0)+1;const pool=LG.filter(i=>!LOCK(i)),own=new Set(Object.values(G.mons).map(m=>m.id)),np=pool.filter(i=>!own.has(i)),id=pick(np.length?np:pool,()=>1),L=Math.max(5,typeof top3=="function"?top3():topL()),m=newMon(id,L,0);m.mem="擊敗精緻訓練家「"+r.rn+"」獲贈";m.sg=1;const t=G.team.length<cap();if(t)G.team.push(m.u);const dd=rnd(2,4);G.ow.rr=G.ow.rr||{};G.ow.rr[r.id]=Date.now()+dd*864e5;
       owMsg(`🏅 ${r.rn}：「你……贏了。這隻夥伴，請你帶著。」獲得紀念傳說 <b>${N[id-1]}</b> Lv${L}（${t?"加入隊伍":"送到寄放區"}）　約 ${dd} 天後會在別處再度現身`)}catch(e){console.error(e)}}}}
+// 野生寶可夢密度大幅降低：少量、分散、遠處才生成
+function owSpawn(){const W=OW.W;if(O3.fb)return;for(let i=W.length-1;i>=0;i--)if(Math.hypot(W[i].x-OW.px,W[i].y-OW.py)>30)W.splice(i,1);
+  if(W.length>=6||OW.cd>0||G.ow.m==2||Math.random()<.6)return;const a=Math.random()*6.28,d=11+Math.random()*13,x=OW.px+Math.cos(a)*d,y=OW.py+Math.sin(a)*d,t=owT(Math.floor(x),Math.floor(y));if(!(t in OWA)||owTown(x,y))return;
+  for(const w of W)if(Math.hypot(w.x-x,w.y-y)<8)return;const ar=OWA[t];if(ar>=AR.length)return;W.push({f:mgOn()?mgFoe():wildFoe(ar),x,y,a:ar,vx:0,vy:0,t:0})}
 
 draw();
 </script></body></html>
