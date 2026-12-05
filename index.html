@@ -4084,17 +4084,22 @@ owCos=function(){let h=_cos();const o=G.ow,x=exOn();
  return j>0?h.slice(0,j)+sec+h.slice(j):h+sec};
 // 走路：底圖Q版用專屬走路圖（站立／邁步，右步為左右翻轉）
 const WI={};const wimg=k=>{if(!WI[k]){const im=new Image();im.onload=()=>{OW.sc={};try{owPrev()}catch(e){}};im.src=OWQ[k];WI[k]=im}return WI[k]};
+const CX={};const cxOf=(k,im)=>{if(CX[k]!=null)return CX[k];const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext("2d");x.drawImage(im,0,0);const h=Math.floor(c.height*.5),d=x.getImageData(0,0,c.width,h).data;let sx=0,n=0;for(let y=0;y<h;y++)for(let X=0;X<c.width;X++)if(d[(y*c.width+X)*4+3]>128){sx+=X;n++}return CX[k]=n?sx/n/c.width:.5};
 const _sp2=owSpr;
 owSpr=function(p,d,f){
   const t=p[6]&&String(p[6]);
   if(!t||t.slice(0,5)!="q:bq_"||!(f>0))return _sp2(p,d,f);
-  const id=t.slice(5),key="W"+id+"|"+f;if(OW.sc[key])return OW.sc[key];
+  const id=t.slice(5),ph=Math.floor((OW.an||0)/130)%4;   // 站→右步→站→左步
+  if(ph%2==0)return _sp2(p,d,0);
+  const key="W"+id+"|"+ph;if(OW.sc[key])return OW.sc[key];
   const st=wimg("bq_"+id),wk=wimg("bw_"+id);
   const cv=document.createElement("canvas");cv.width=72;cv.height=96;
   if(!st.complete||!wk.complete||!st.naturalWidth||!wk.naturalWidth)return _sp2(p,d,0);
   const c=cv.getContext("2d");c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";
   const s=Math.min(70/st.naturalWidth,88/st.naturalHeight),w=wk.naturalWidth*s,h=wk.naturalHeight*s;
-  c.save();c.translate(36,92);if(f==2)c.scale(-1,1);c.drawImage(wk,-w/2,-h,w,h);c.restore();
+  // 以上半身（頭／軀幹）重心對齊站立圖，避免換幀時身體左右跳
+  const dx=(cxOf("s"+id,st)-.5)*st.naturalWidth*s-(cxOf("w"+id,wk)-.5)*wk.naturalWidth*s;
+  c.save();c.translate(36+dx,92);if(ph==3){c.translate(-dx*2,0);c.scale(-1,1)}c.drawImage(wk,-w/2,-h,w,h);c.restore();
   return OW.sc[key]=cv};
 OW.sc={};
 }
