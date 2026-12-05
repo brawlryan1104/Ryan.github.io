@@ -4108,5 +4108,18 @@ owSpr=function(p,d,f){
 OW.sc={};
 }
 
+// ======== 移除舊像素角色（不刪陣列以免存檔索引錯位，只是不再顯示／取得）========
+{
+const mig=()=>{const o=G.ow;if(!o)return;o.cs=(o.cs||[]).filter(i=>OWCS[i]&&OWCS[i].k0);if(!(OWCS[o.o]&&OWCS[o.o].k0)&&o.cs.length)o.o=o.cs[0];if(o.cs.length)o.starter=1};
+const _ii=owInit;owInit=function(){if(G.ow)mig();return _ii.apply(this,arguments)};
+// 任務服裝改為獎金
+const RW=[30000,60000,40000,80000];
+owChk=function(){const o=G.ow;let t="";o.mq=o.mq||{};OWMS.forEach((m,i)=>{if((o[m[0]]||0)>=m[1]&&!o.mq[i]){o.mq[i]=1;G.money+=RW[i];t+=`<br>🎽 任務達成「${m[3]}」！獲得 $${RW[i]}`}});if((o.kt||0)>=10&&!o.rs){o.rs=1;t+="<br>🌊 任務達成：解鎖「衝浪」！"}if(PL()>=60&&!o.rf){o.rf=1;t+="<br>🐉 任務達成：解鎖「飛行」！"}return t};
+const _c=owCos;
+owCos=function(){mig();let h=_c();const o=G.ow;o.mq=o.mq||{};
+ const sec=`<div class=card><b>任務獎勵</b><br>`+OWMS.map((m,i)=>`<small>${m[3]}（${Math.min(o[m[0]]||0,m[1])}/${m[1]}）獎金 $${RW[i]} ${o.mq[i]?"✅":""}</small>`).join("<br>")+`</div>`;
+ return h.replace(/<div class=card><b>稀有任務服.<\/b>[\s\S]*?<\/div>/,sec)};
+}
+
 draw();
 </script></body></html>
