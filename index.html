@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=104;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -2943,10 +2943,10 @@ function owEvt(){owXp(30);const e=EVT[rnd(0,EVT.length-1)];let t="🎲 "+e[0]+"<
 function owDoor(t){if(t==12){cnt("heal");Object.values(G.mons).forEach(m=>{m.hp=mh(m);m.pp={}});owMsg("🏥 寶可夢中心：所有寶可夢已完全恢復！")}else{OW.ret=1;go(t==14?"shop":"gym")}}
 function owSpawn(){const W=OW.W;for(let i=W.length-1;i>=0;i--)if(Math.hypot(W[i].x-OW.px,W[i].y-OW.py)>12)W.splice(i,1);if(W.length>=14||OW.cd>0||G.ow.m==2)return;const a=Math.random()*6.28,d=4+Math.random()*5,x=OW.px+Math.cos(a)*d,y=OW.py+Math.sin(a)*d,t=owT(Math.floor(x),Math.floor(y));if(!(t in OWA)||owTown(x,y))return;const ar=OWA[t];if(ar>=AR.length)return;W.push({f:mgOn()?mgFoe():wildFoe(ar),x,y,a:ar,vx:0,vy:0,t:0})}
 function owNpc(e,dt){if(S!="world"||e.it||owGone(e)||(OW.lock&&OW.lock!==e))return;const dx=OW.px-e.x,dy=OW.py-e.y,d=Math.hypot(dx,dy),fx=[0,0,1,-1][e.dir],fy=[1,-1,0,0][e.dir];
-if(!e.st){e.tt=(e.tt||0)+dt;if(e.tt>2500){e.tt=0;e.dir=Math.floor(Math.random()*4)}if(d<5&&d>.1&&(dx*fx+dy*fy)/d>.6&&OW.cd<=0&&owLos(e.x,e.y,OW.px,OW.py)){e.st=1;e.tm=0;OW.lock=e}return}
+if(!e.st){e.tt=(e.tt||0)+dt;if(e.tt>2500){e.tt=0;e.dir=Math.floor(Math.random()*4)}if(d<3.4&&d>.1&&(dx*fx+dy*fy)/d>.6&&OW.cd<=0&&owLos(e.x,e.y,OW.px,OW.py)){e.st=1;e.tm=0;OW.lock=e}return}
 e.tm+=dt;if(e.st==1){if(e.tm>550){e.st=2;e.tm=0}return}
 if(d<1.05){OW.lock=null;e.st=0;G.ow.d.push(e.id);OW.rareE=e.rare?e:null;STX={ow:1};trainer();return}
-const s=2.8*dt/1000,nx=e.x+dx/d*s,ny=e.y+dy/d*s;if(!OWB(owT(Math.floor(nx),Math.floor(e.y))))e.x=nx;if(!OWB(owT(Math.floor(e.x),Math.floor(ny))))e.y=ny;e.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):(dy>0?0:1);if(e.tm>2000){e.st=0;e.tt=0;OW.lock=null;OW.cd=Math.max(OW.cd,4)}}
+const s=1.9*dt/1000,nx=e.x+dx/d*s,ny=e.y+dy/d*s;if(!OWB(owT(Math.floor(nx),Math.floor(e.y))))e.x=nx;if(!OWB(owT(Math.floor(e.x),Math.floor(ny))))e.y=ny;e.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):(dy>0?0:1);if(e.tm>1500){e.st=0;e.tt=0;OW.lock=null;OW.cd=Math.max(OW.cd,4)}}
 function owUpd(dt){const s=dt/1000,o=G.ow;OW.cd=Math.max(0,OW.cd-s);let vx=0,vy=0;if(!(OW.lock&&OW.lock.st==1)){if(OW.j){vx=OW.j.x;vy=OW.j.y}else{vx=(OW.k.r||0)-(OW.k.l||0);vy=(OW.k.d||0)-(OW.k.u||0);const m=Math.hypot(vx,vy);if(m>1){vx/=m;vy/=m}}}
 const m=Math.hypot(vx,vy);OW.moving=m>.08;if(OW.moving){OW.an+=dt;OW.dir=Math.abs(vx)>Math.abs(vy)?(vx>0?2:3):(vy>0?0:1);const k=(G.ow.m==2?5.6:G.ow.m==3?5.5:4.2)*s,nx=OW.px+vx*k,ny=OW.py+vy*k;if(owFree(nx,OW.py))OW.px=nx;if(owFree(OW.px,ny))OW.py=ny;OW.px=Math.max(1,Math.min(OWN-1,OW.px));OW.py=Math.max(1,Math.min(OWN-1,OW.py))}else OW.an=0;
 o.x=OW.px;o.y=OW.py;const t=owT(Math.floor(OW.px),Math.floor(OW.py));if(t==12||t==14||t==16){OW.py+=1.1;OW.j=null;OW.js=null;owDoor(t);if(S!="world")return}if(t==18&&G.ow.m!=2){owDen();if(S!="world")return}
@@ -2954,7 +2954,7 @@ for(const e of OW.E)if(e.it&&!owGone(e)&&Math.hypot(e.x-OW.px,e.y-OW.py)<.8){o.d
 OW.sp+=dt;if(OW.sp>600){OW.sp=0;owSpawn()}
 for(let i=OW.W.length-1;i>=0;i--){const w=OW.W[i];w.t-=dt;if(w.t<=0){w.t=1000+Math.random()*2000;if(Math.random()<.4)w.vx=w.vy=0;else{const q=Math.random()*6.28;w.vx=Math.cos(q)*.9;w.vy=Math.sin(q)*.9}}const nx=w.x+w.vx*s,ny=w.y+w.vy*s;if((owT(Math.floor(w.x),Math.floor(w.y))==3?owT(Math.floor(nx),Math.floor(ny))==3:!OWB(owT(Math.floor(nx),Math.floor(ny))))&&!owTown(nx,ny)){w.x=nx;w.y=ny}else w.vx=w.vy=0;
 if(OW.cd<=0&&!OW.lock&&G.ow.m!=2&&Math.hypot(w.x-OW.px,w.y-OW.py)<.85){stm();OW.W.splice(i,1);if(G.sta<1){owMsg("⚡體力不足，野生寶可夢不想理你（每10分鐘恢復1點）");OW.cd=5;continue}STX={ow:1};start("wild",[w.f],"");if(B&&AR[w.a][2])B.hid=1;return}}
-if(Math.random()<.0003*dt*.06&&OW.cd<=0&&!OW.lock&&!owTown(OW.px,OW.py)){STX={ow:1};trainer();return}
+if(Math.random()<.00005*dt*.06*(O3&&O3.hv?1:1)&&OW.cd<=0&&!OW.lock&&!owTown(OW.px,OW.py)){STX={ow:1};trainer();return}
 OW.E.forEach(e=>owNpc(e,dt))}
 function owLoop(t){if(S!="world"||!$("wc")){OW.run=0;return}const dt=Math.min(50,t-OW.last);OW.last=t;owUpd(dt);if(S=="world")owDraw(t);requestAnimationFrame(owLoop)}
 function owInit(){const o=G.ow=G.ow||{};if(o.v!=3){Object.assign(o,{v:3,x:OWN/2+.5,y:OWN/2+.5,d:[],dn:{},m:0});o.cs=o.cs||[0];o.o=o.o||0;o.kt=o.kt||0;o.ic=o.ic||0}if(!OW.gen){OW.gen=1;OW.T=owGen();OW.E=owEnts();OW.E.forEach(e=>{e.x+=.5;e.y+=.5});OW.isl.forEach((p,i)=>OW.E.push({id:1000+i,x:p[0]+.5,y:p[1]+.5,it:1,ch:1,dir:0,pal:OWOF[0],st:0,tm:0}));const m=OW.mm=document.createElement("canvas");m.width=m.height=OWN;const q=m.getContext("2d");for(let y=0;y<OWN;y++)for(let x=0;x<OWN;x++){q.fillStyle=OWC[OW.T[y*OWN+x]];q.fillRect(x,y,1,1)}}
@@ -4954,7 +4954,7 @@ function o3Pre(dt){if(S!="world"||!O3.hv)return;const s=dt/1000;let jx=0,jy=0;
   if(m>.08){OW.j={x:mx*k,y:my*k};O3.fx=mx/m;O3.fy=my/m}else OW.j=null;OW.js=null;
   // 野生寶可夢：靠近就警戒並追擊（潛行時距離縮短）
   const rad=O3.sneak?1.7:3.4;for(const w of OW.W){const d=Math.hypot(w.x-OW.px,w.y-OW.py);const lg=LG.includes(w.f.id);
-    if(!w.al&&d<rad&&G.ow.m!=2&&Math.random()<dt*.0012*(lg?.6:1)){w.al=1;w.f.al=1}
+    if(!w.al&&!(w.cool>0)&&d<rad&&G.ow.m!=2&&Math.random()<dt*.0012*(lg?.6:1)){w.al=1;w.f.al=1}
     if(w.al&&G.ow.m!=2){const sp=lg?2.3:1.8,dx=OW.px-w.x,dy=OW.py-w.y,L=Math.hypot(dx,dy)||1;w.vx=dx/L*sp;w.vy=dy/L*sp;w.t=900;if(d>8)w.al=0}
     else if(w.al&&G.ow.m==2){w.al=0}}
   if(O3.tg&&(!OW.W.includes(O3.tg)||Math.hypot(O3.tg.x-OW.px,O3.tg.y-OW.py)>16))O3.tg=null;
@@ -5063,7 +5063,6 @@ function o3Obj(c,k,a,t,night,sky,fe){const o={},o2={},fog=sky.fog,W=O3W;
   else if(k==12){const tx=a&1023,ty=a>>10,h1=owh(tx,ty,44),x=tx+.5+(owh(tx,ty,42)-.5)*.6,z=ty+.5+(owh(tx,ty,43)-.5)*.6;o3P(x,o3G(x,z),z,o);if(o.z<0)return;const s=(.2+h1*.3)*o.k;o3Shadow(c,x,z,.35,.2);c.fillStyle="#8a8f9a";c.beginPath();c.moveTo(o.x-s,o.y);c.lineTo(o.x-s*.7,o.y-s*.9);c.lineTo(o.x+s*.2,o.y-s*1.2);c.lineTo(o.x+s,o.y-s*.4);c.lineTo(o.x+s*.9,o.y);c.closePath();c.fill();c.fillStyle="rgba(255,255,255,.2)";c.beginPath();c.moveTo(o.x-s*.7,o.y-s*.9);c.lineTo(o.x+s*.2,o.y-s*1.2);c.lineTo(o.x,o.y-s*.5);c.closePath();c.fill()}
   else if(k==13){const tx=a&1023,ty=a>>10,x=tx+.5,z=ty+.5;o3P(x,o3G(x,z),z,o);if(o.z<0)return;const s=.22*o.k,gl=.5+.5*Math.sin(t*2+tx);c.fillStyle="rgba(190,120,255,"+(.2+.2*gl)+")";c.beginPath();c.arc(o.x,o.y-s,s*2,0,6.283);c.fill();c.fillStyle="#b57cff";c.beginPath();c.moveTo(o.x,o.y-s*2.8);c.lineTo(o.x+s*.7,o.y);c.lineTo(o.x-s*.7,o.y);c.closePath();c.fill();c.fillStyle="#e4c8ff";c.beginPath();c.moveTo(o.x,o.y-s*2.8);c.lineTo(o.x+s*.2,o.y);c.lineTo(o.x-s*.4,o.y);c.closePath();c.fill()}
   else if(k==5){const e=a,gy=o3G(e.x,e.y);o3Shadow(c,e.x,e.y,.45,.3);const fc=e.dir==3?[-1,0]:e.dir==2?[1,0]:e.dir==1?[0,-1]:[0,1],fr=o3Face(fc[0],fc[1]),spr=owSpr(e.pal,fr[0],e.st==2?(Math.floor(t*7)%2?1:2):0);const art=e.rare?o3Npc(e,e.st==2&&Math.floor(t*6)%2):null;
-    if(e.rare){o3P(e.x,gy+.7,e.y,o);if(o.z>0){const g=c.createRadialGradient(o.x,o.y,0,o.x,o.y,1.1*o.k);g.addColorStop(0,"rgba(255,220,90,.5)");g.addColorStop(1,"rgba(255,220,90,0)");c.fillStyle=g;c.beginPath();c.arc(o.x,o.y,1.1*o.k,0,6.283);c.fill()}}
     if(art&&art.complete&&art.naturalWidth){const q={};o3P(e.x,gy,e.y,q);if(q.z>0){const h=1.35*q.k,w=h*art.naturalWidth/art.naturalHeight,fl=(e.st==2?(OW.px<e.x):(e.dir==3));c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';if(fl){c.save();c.translate(q.x,0);c.scale(-1,1);c.drawImage(art,-w/2,q.y-h,w,h);c.restore()}else c.drawImage(art,q.x-w/2,q.y-h,w,h)}}else o3Sprite(c,spr,e.x,gy,e.y,1.25,fr[1]);if(e.st==1){o3P(e.x,gy+1.7,e.y,o);if(o.z>0){c.font=Math.max(10,.7*o.k)+"px serif";c.textAlign="center";c.fillText("❗",o.x,o.y)}}}
   else if(k==9){const e=a,gy=o3G(e.x,e.y),b=Math.sin(t*3+e.id)*.1;o3Shadow(c,e.x,e.y,.35,.25);
     if(e.ch){o3P(e.x,gy+.45+b,e.y,o);if(o.z<0)return;const g=c.createRadialGradient(o.x,o.y,0,o.x,o.y,.9*o.k);g.addColorStop(0,"rgba(255,224,138,.55)");g.addColorStop(1,"rgba(255,224,138,0)");c.fillStyle=g;c.beginPath();c.arc(o.x,o.y,.9*o.k,0,6.283);c.fill();const w=.5*o.k,h=.36*o.k;c.fillStyle="#8a5a2a";c.fillRect(o.x-w,o.y-h,w*2,h);c.fillStyle="#ffd34a";c.fillRect(o.x-w,o.y-h,w*2,h*.32);c.fillRect(o.x-w*.12,o.y-h*.7,w*.24,h*.5)}
@@ -5446,6 +5445,8 @@ function tbStart(f,meta){const d=OW.px,a=OW.py;let x=OW.px-Math.sin(O3.yaw)*5,y=
 function owSpawn(){const W=OW.W;if(O3.fb)return;for(let i=W.length-1;i>=0;i--)if(Math.hypot(W[i].x-OW.px,W[i].y-OW.py)>30)W.splice(i,1);
   if(W.length>=6||OW.cd>0||G.ow.m==2||Math.random()<.6)return;const a=Math.random()*6.28,d=11+Math.random()*13,x=OW.px+Math.cos(a)*d,y=OW.py+Math.sin(a)*d,t=owT(Math.floor(x),Math.floor(y));if(!(t in OWA)||owTown(x,y))return;
   for(const w of W)if(Math.hypot(w.x-x,w.y-y)<8)return;const ar=OWA[t];if(ar>=AR.length)return;W.push({f:mgOn()?mgFoe():wildFoe(ar),x,y,a:ar,vx:0,vy:0,t:0})}
+// 野生追逐最多 5 秒就放棄，之後 14 秒不會再被驚動
+{const _p=o3Pre;o3Pre=function(dt){_p(dt);if(S!="world"||O3.fb)return;const s=dt/1000;for(const w of OW.W){if(w.tr)continue;if(w.cool>0)w.cool-=s;if(w.al){w.ct=(w.ct||0)+s;if(w.ct>5){w.al=0;w.f.al=0;w.ct=0;w.cool=14;w.vx=w.vy=0;w.t=1500}}else w.ct=0}}}
 
 draw();
 </script></body></html>
