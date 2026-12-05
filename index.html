@@ -183,7 +183,7 @@ const TN=["新手訓練家","短褲小子","登山男","遊客","老手訓練家
 let RR=null;const RN=()=>RR?RR():Math.random();
 const K="pkrpg2",SC={},LM=400;let G,B,S="home",M="",BX={s:"new",t:-1,q:"",n:30,cf:0},BS=null,STX=null;
 const $=i=>document.getElementById(i),rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const ty=id=>TS[id-1].split("").map(c=>parseInt(c,36)),nm=m=>(m.dx>Date.now()||m.rb?"⚡極巨・":"")+(m.foe?"敵方":m.al?"【"+(m.on||"夥伴")+"】":"")+(m.fm?FM[m.fm-1].n:N[m.id-1])+(m.s?"（色違）":"")+(m.sh?"（暗影化）":"");
+const ty=id=>TS[id-1].split("").map(c=>parseInt(c,36)),nm=m=>(m.mem?"🏅":"")+(m.dx>Date.now()||m.rb?"⚡極巨・":"")+(m.foe?"敵方":m.al?"【"+(m.on||"夥伴")+"】":"")+(m.fm?FM[m.fm-1].n:N[m.id-1])+(m.s?"（色違）":"")+(m.sh?"（暗影化）":"");
 const wt=id=>LG.includes(id)?.05:EV[id-1]?1.2:4;
 const pick=(p,f=wt)=>{p=p.filter(i=>!LOCK(i));let t=p.reduce((s,i)=>s+f(i),0),r=Math.random()*t;for(const i of p){r-=f(i);if(r<=0)return i}return p[0]};
 const evo=(id,L,a)=>{while(EV[id]&&L>=EV[id]&&!(a?LOCKX(id+1):LOCK(id+1)))id++;return id};
@@ -2945,7 +2945,7 @@ function owSpawn(){const W=OW.W;for(let i=W.length-1;i>=0;i--)if(Math.hypot(W[i]
 function owNpc(e,dt){if(S!="world"||e.it||owGone(e)||(OW.lock&&OW.lock!==e))return;const dx=OW.px-e.x,dy=OW.py-e.y,d=Math.hypot(dx,dy),fx=[0,0,1,-1][e.dir],fy=[1,-1,0,0][e.dir];
 if(!e.st){e.tt=(e.tt||0)+dt;if(e.tt>2500){e.tt=0;e.dir=Math.floor(Math.random()*4)}if(d<5&&d>.1&&(dx*fx+dy*fy)/d>.6&&OW.cd<=0&&owLos(e.x,e.y,OW.px,OW.py)){e.st=1;e.tm=0;OW.lock=e}return}
 e.tm+=dt;if(e.st==1){if(e.tm>550){e.st=2;e.tm=0}return}
-if(d<1.05){OW.lock=null;e.st=0;G.ow.d.push(e.id);STX={ow:1};trainer();return}
+if(d<1.05){OW.lock=null;e.st=0;G.ow.d.push(e.id);OW.rareE=e.rare?e:null;STX={ow:1};trainer();return}
 const s=2.8*dt/1000,nx=e.x+dx/d*s,ny=e.y+dy/d*s;if(!OWB(owT(Math.floor(nx),Math.floor(e.y))))e.x=nx;if(!OWB(owT(Math.floor(e.x),Math.floor(ny))))e.y=ny;e.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?2:3):(dy>0?0:1);if(e.tm>2000){e.st=0;e.tt=0;OW.lock=null;OW.cd=Math.max(OW.cd,4)}}
 function owUpd(dt){const s=dt/1000,o=G.ow;OW.cd=Math.max(0,OW.cd-s);let vx=0,vy=0;if(!(OW.lock&&OW.lock.st==1)){if(OW.j){vx=OW.j.x;vy=OW.j.y}else{vx=(OW.k.r||0)-(OW.k.l||0);vy=(OW.k.d||0)-(OW.k.u||0);const m=Math.hypot(vx,vy);if(m>1){vx/=m;vy/=m}}}
 const m=Math.hypot(vx,vy);OW.moving=m>.08;if(OW.moving){OW.an+=dt;OW.dir=Math.abs(vx)>Math.abs(vy)?(vx>0?2:3):(vy>0?0:1);const k=(G.ow.m==2?5.6:G.ow.m==3?5.5:4.2)*s,nx=OW.px+vx*k,ny=OW.py+vy*k;if(owFree(nx,OW.py))OW.px=nx;if(owFree(OW.px,ny))OW.py=ny;OW.px=Math.max(1,Math.min(OWN-1,OW.px));OW.py=Math.max(1,Math.min(OWN-1,OW.py))}else OW.an=0;
@@ -4120,12 +4120,23 @@ owCos=function(){mig();let h=_c();const o=G.ow;o.mq=o.mq||{};
  const sec=`<div class=card><b>任務獎勵</b><br>`+OWMS.map((m,i)=>`<small>${m[3]}（${Math.min(o[m[0]]||0,m[1])}/${m[1]}）獎金 $${RW[i]} ${o.mq[i]?"✅":""}</small>`).join("<br>")+`</div>`;
  return h.replace(/<div class=card><b>稀有任務服.<\/b>[\s\S]*?<\/div>/,sec)};
 }
-// ======== 地圖NPC：全部換成額外8個Q版造型 ========
+// ======== 精緻NPC（極稀有）：派傳說寶可夢、強於玩家；擊敗後贈送一隻有紀念的傳說 ========
 {
-const NQ=["qm1","qm2","qm3","qm4","qm5","qm6","qf1","qf2"];
-const npcPal=id=>["#ffffff","#8888cc","#444466","#cccccc","#f2c9a0","","q:"+NQ[((id|0)*7+3)%8]];
-const fixE=()=>{if(OW&&OW.E)OW.E.forEach(e=>{if(e.pal&&!e.it&&!(e.pal[6]||"").startsWith("q:"))e.pal=npcPal(e.id)})};
+const NQ=["qm1","qm2","qm3","qm4","qm5","qm6","qf1","qf2"],NN=["凜","夜","霜","潮","璃","櫻","緋","海"];
+const fixE=()=>{if(OW&&OW.E)OW.E.forEach(e=>{if(e.rareDone)return;e.rareDone=1;if(e.pal&&!e.it&&e.id<1000&&owh(e.id,5,321)<.012){const k=Math.floor(owh(e.id,6,321)*8);e.rare=1;e.rn=NN[k];e.pal=["#ffffff","#8888cc","#444466","#cccccc","#f2c9a0","","q:"+NQ[k]]}})};
 const _in=owInit;owInit=function(){const r=_in.apply(this,arguments);fixE();return r};
+const _tr=trainer;
+trainer=function(){const e=OW&&OW.rareE;if(!e)return _tr.apply(this,arguments);OW.rareE=null;
+ if(!G.team.length)return;
+ const top=topL(),n=Math.min(6,Math.max(3,G.team.length)),pool=LG.filter(i=>!LOCK(i)),f=[],used=new Set();
+ for(let i=0;i<n;i++){let id=pick(pool,()=>1),g=0;while(used.has(id)&&g++<20)id=pick(pool,()=>1);used.add(id);
+  const L=Math.min(LM,top+rnd(12,18)),x=mk(id,L);x.bm=(x.bm||1)*1.3;x.dm=(x.dm||1)*1.2;x.iv=rIV(1);x.hp=mh(x);f.push(x)}
+ start("trainer",f,"✨精緻訓練家・"+e.rn+"（傳說隊伍）");if(B){B.rare=e.rn}};
+const _win=win;
+win=function(){const r=B&&B.rare,x=_win.apply(this,arguments);
+ if(r&&B&&!B.rg){B.rg=1;const pool=LG.filter(i=>!LOCK(i)),own=new Set(Object.values(G.mons).map(m=>m.id)),np=pool.filter(i=>!own.has(i)),id=pick(np.length?np:pool,()=>1),L=Math.max(5,top3?top3():topL()),m=newMon(id,L,0);m.mem="擊敗精緻訓練家「"+r+"」獲贈";m.sg=1;const t=G.team.length<cap();if(t)G.team.push(m.u);
+  B.log.push("🏅 "+r+"：「你……贏了。這隻夥伴，請你帶著。」");B.log.push("🎁 獲得紀念傳說 "+N[id-1]+" Lv"+L+"（"+(t?"加入隊伍":"送到寄放區")+"）🏅")}
+ return x};
 }
 
 draw();
