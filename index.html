@@ -5090,7 +5090,7 @@ function o3Comp(c,t){const p=O3.cp,id=o3CM();if(!id)return;const im=owIm(id.id,i
 // 粒子／空中特效／球的動畫
 function o3Fx(c,dt,t,night){const o={},px=OW.px,py=OW.py,W=O3W;
   // 同伴跟隨
-  if(O3.out){const p=O3.cp,d=O3.dash;let tx=px-O3.fx*1.1+O3.fy*.5,ty=py-O3.fy*1.1-O3.fx*.5;if(d){const w=d.w;d.t+=dt;if(!OW.W.includes(w)){O3.dash=null}else{tx=w.x;ty=w.y;if(d.t>.55||Math.hypot(p.x-w.x,p.y-w.y)<.9){for(let k=0;k<20;k++)o3Pt(w.x,o3G(w.x,w.y)+.5,w.y,"#fff",3);O3.dash=null;o3Battle(w)}}}
+  if(O3.out){const p=O3.cp,d=O3.dash;let tx=px-O3.fx*1.1+O3.fy*.5,ty=py-O3.fy*1.1-O3.fx*.5;if(p.stay&&!d){tx=p.x;ty=p.y}if(d){const w=d.w;d.t+=dt;if(!OW.W.includes(w)){O3.dash=null}else{tx=w.x;ty=w.y;if(d.t>.55||Math.hypot(p.x-w.x,p.y-w.y)<.9){for(let k=0;k<20;k++)o3Pt(w.x,o3G(w.x,w.y)+.5,w.y,"#fff",3);O3.dash=null;o3Battle(w)}}}
     const sp=d?14:Math.min(8,Math.hypot(tx-p.x,ty-p.y)*3);const dx=tx-p.x,dy=ty-p.y,L=Math.hypot(dx,dy);p.mv=L>.25;if(L>.12){p.x+=dx/L*Math.min(L,sp*dt);p.y+=dy/L*Math.min(L,sp*dt);p.fl=dx<0}
     if(L>14){p.x=px;p.y=py}}
   const b=O3.ball;if(b){b.t+=dt;
@@ -5278,7 +5278,7 @@ function o3CM(){const u=O3.cu;let m=u!=null&&G.mons[u]&&G.mons[u].hp>0&&G.team.i
 function o3Gnd(sx,sy){const d=o3Dir(sx,sy),c=O3.cam;if(d[1]>-.02)return null;let gy=o3G(OW.px,OW.py),x=0,z=0;for(let i=0;i<5;i++){const t=(gy-c.y)/d[1];x=c.x+d[0]*t;z=c.z+d[2]*t;gy=o3G(x,z)}
   const dx=x-OW.px,dz=z-OW.py,L=Math.hypot(dx,dz);if(L>15){x=OW.px+dx/L*15;z=OW.py+dz/L*15}return{x,y:z}}
 function o3Place(x,y){const m=o3CM();if(!m)return;const first=!O3.out;O3.out=1;O3.cp.on=1;for(let k=0;k<26;k++)o3Pt(O3.cp.x,o3G(O3.cp.x,O3.cp.y)+.4,O3.cp.y,"#fff",2);O3.cp.x=x;O3.cp.y=y;if(O3.fb)O3.fb.dv=null;
-  for(let k=0;k<30;k++)o3Pt(x,o3G(x,y)+.3,y,k%2?"#ff6a6a":"#fff",3);if(first)owMsg(`🐾 派出了 <b>${nm(m)}</b>！`);O3.dash=null}
+  for(let k=0;k<30;k++)o3Pt(x,o3G(x,y)+.3,y,k%2?"#ff6a6a":"#fff",3);if(first)owMsg(`🐾 派出了 <b>${nm(m)}</b>！`);O3.dash=null;O3.cp.stay=1;O3.cp.mv=0;if(!O3.fb){let bw=null,bd=6;for(const w of OW.W){if(w.tr)continue;const d=Math.hypot(w.x-x,w.y-y);if(d<bd){bd=d;bw=w}}if(bw){O3.tg=bw;fbStart(bw)}}}
 function o3PlDn(x,y,e){const b=O3BT.find(b=>b.k=="out");if(b&&Math.hypot(x-b.x,y-b.y)<b.r+4&&!O3.fb){O3.pl={id:e.pointerId,x0:x,y0:y,x,y,mv:0,g:null};return 1}
   if(b&&Math.hypot(x-b.x,y-b.y)<b.r+4&&O3.fb){O3.pl={id:e.pointerId,x0:x,y0:y,x,y,mv:0,g:null,fb:1};return 1}return 0}
 function o3PlMv(x,y,e){const P=O3.pl;if(!P||P.id!=e.pointerId)return 0;P.x=x;P.y=y;if(Math.hypot(x-P.x0,y-P.y0)>10)P.mv=1;if(P.mv)P.g=o3Gnd(x,y);return 1}
@@ -5304,6 +5304,7 @@ function fbStep(dt){const b=O3.fb;if(!b||b.end)return;const w=b.w,f=w.f,m=G.mons
   if(!OW.W.includes(w)){fbEnd("cap");return}
   const dxp=OW.px-w.x,dyp=OW.py-w.y,lp=Math.hypot(dxp,dyp)||1,ds=Math.hypot(p.x-w.x,p.y-w.y);
   if(b.dv){p.x+=b.dv.x*dt;p.y+=b.dv.y*dt;b.dv.t-=dt;if(b.dv.t<=0)b.dv=null}
+  else if(p.stay){p.mv=0}
   else if(ds>6||ds<1.8||Math.hypot(p.x-OW.px,p.y-OW.py)>11){const tx=w.x+dxp/lp*3.6,ty2=w.y+dyp/lp*3.6,ex=tx-p.x,ey=ty2-p.y,L=Math.hypot(ex,ey)||1;if(L>.3){p.x+=ex/L*Math.min(L,6*dt);p.y+=ey/L*Math.min(L,6*dt);p.mv=1}}else p.mv=0;
   // 我方投射物
   for(const q of b.pr){if(q.dl>0){q.dl-=dt;q.x=p.x;q.z=p.y;continue}q.t=(q.t||0)+dt;const tx=w.x,yy=o3G(w.x,w.y)+.8,tz=w.y,dx=tx-q.x,dy=yy-q.y,dz=tz-q.z,L=Math.hypot(dx,dy,dz)||1,v=q.sp*dt;q.h.push([q.x,q.y,q.z]);if(q.h.length>12)q.h.shift();
@@ -5430,6 +5431,17 @@ function tbStart(f,meta){const d=OW.px,a=OW.py;let x=OW.px-Math.sin(O3.yaw)*5,y=
 {const _p=o3Pre;o3Pre=function(dt){_p(dt);if(S!="world"||!O3.hv||O3.fb||!O3.out||OW.lock||OW.cd>0||G.ow.m==2)return;try{for(const e of OW.E){if(e.it||owGone(e)||e.st)continue;if(Math.hypot(O3.cp.x-e.x,O3.cp.y-e.y)<2.4&&Math.hypot(OW.px-e.x,OW.py-e.y)<9){e.st=1;e.tm=0;OW.lock=e;o3Toast("😲 你的寶可夢驚動了訓練家！");break}}}catch(er){console.error(er)}}}
 {const _h=o3Hud;o3Hud=function(c,t){_h(c,t);try{const b=O3.fb;if(!b)return;c.font="bold 9px sans-serif";c.textAlign="left";c.lineWidth=2.5;c.strokeStyle="#000";const t1=b.tr?"🎒 "+b.tr.meta+"　剩 "+b.tr.q.length+" 隻":"";if(t1){c.strokeText(t1,12,43);c.fillStyle="#ffd48a";c.fillText(t1,12,43)}
   const t2="換人 $"+o3SwCost();c.strokeText(t2,6,156);c.fillStyle=G.money>=o3SwCost()?"#bff":"#f99";c.fillText(t2,6,156)}catch(e){console.error(e)}}}
+// ===== v102：開放地圖不再觸發舊版 2D 對戰；拖曳放置的寶可夢留在原地 =====
+{const _o=o3Out;o3Out=function(){_o();if(!O3.out)O3.cp.stay=0;else O3.cp.stay=0}}
+{const _e=fbEnd;fbEnd=function(w){_e(w);if(!O3.out)O3.cp.stay=0}}
+{const _t=trainer;trainer=function(){O3.rE=OW&&OW.rareE;return _t.apply(this,arguments)}}
+{const _s=start;start=function(k,f,meta){if(S=="world"&&O3.hv&&O3.fb&&STX&&STX.ow&&(k=="wild"||k=="trainer")){STX=null;OW.cd=3;return}if(S=="world"&&O3.hv&&!O3.fb&&STX&&STX.ow&&(k=="wild"||k=="trainer")&&G.team.some(u=>G.mons[u].hp>0)){STX=null;
+    if(k=="wild"){let x=OW.px-Math.sin(O3.yaw)*4,y=OW.py-Math.cos(O3.yaw)*4;for(let i=0;i<6&&(OWB(owT(Math.floor(x),Math.floor(y)))||owT(Math.floor(x),Math.floor(y))==3);i++){x=OW.px+(x-OW.px)*.7;y=OW.py+(y-OW.py)*.7}const w={f:f[0],x,y,a:0,vx:0,vy:0,t:99999,al:1};OW.W.push(w);OW.cd=0;fbStart(w);return}
+    const rare=meta&&String(meta).indexOf("精緻訓練家")>=0?O3.rE:null;O3.rE=null;tbStart(f,meta,rare);return}
+  return _s.apply(this,arguments)}}
+{const _ts=tbStart;tbStart=function(f,meta,rare){_ts(f,meta);if(O3.fb&&O3.fb.tr&&rare){O3.fb.tr.rare=rare}}}
+{const _w=fbWin;fbWin=function(b){const last=b.tr&&!b.tr.q.length,r=b.tr&&b.tr.rare;_w(b);if(last&&r){try{G.sx=G.sx||{};G.sx.rare=(G.sx.rare||0)+1;G.ow.rare=(G.ow.rare||0)+1;const pool=LG.filter(i=>!LOCK(i)),own=new Set(Object.values(G.mons).map(m=>m.id)),np=pool.filter(i=>!own.has(i)),id=pick(np.length?np:pool,()=>1),L=Math.max(5,typeof top3=="function"?top3():topL()),m=newMon(id,L,0);m.mem="擊敗精緻訓練家「"+r.rn+"」獲贈";m.sg=1;const t=G.team.length<cap();if(t)G.team.push(m.u);const dd=rnd(2,4);G.ow.rr=G.ow.rr||{};G.ow.rr[r.id]=Date.now()+dd*864e5;
+      owMsg(`🏅 ${r.rn}：「你……贏了。這隻夥伴，請你帶著。」獲得紀念傳說 <b>${N[id-1]}</b> Lv${L}（${t?"加入隊伍":"送到寄放區"}）　約 ${dd} 天後會在別處再度現身`)}catch(e){console.error(e)}}}}
 
 draw();
 </script></body></html>
