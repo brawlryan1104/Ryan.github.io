@@ -4077,11 +4077,12 @@ owCos=function(){let h=_cos();const o=G.ow,x=exOn();
  h=h.replace(/<div class=card><small>🎀 Q版造型[\s\S]*?<\/small><\/div>/,"");
  if(x){const b=OWIMG["bf_"+x.ch];h=h.replace('src="'+b+'"','src="'+OWIMG[x.ch]+'"')}
  const have=(o.xs||[]).length;
+ let st="";if(!o.starter){st=`<div class=card style="border-color:#ffd34a"><b>🎁 免費選擇初始角色（限一次）</b><br><small>選一位當你的角色，地圖上就會是這位的 Q 版小人（含走路動作）。其他角色可抽獎取得。</small><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px">${OWCS.filter(c=>c.k0).map(c=>`<div style="text-align:center;background:#1c2233;border-radius:8px;padding:3px"><img src="${OWIMG["bf_"+c.k0]}" style="height:90px"><div style="font-size:11px">${c[0].split("·")[0]}</div>${bt("選擇",`owStarter('${c.k0}')`,0)}</div>`).join("")}</div></div>`}
  const cards=EXC.map(e=>{const own=(o.xs||[]).includes(e.k),on=o.ex==e.k&&exOn()==e,rc=OWRC[e.r]||"#9aa7b8";
   return`<div style="background:linear-gradient(#f4f1fb,#d6d0ec);border:2px solid ${rc};${e.r=="SSR"?"box-shadow:0 0 8px #ffd34a;":""}border-radius:10px;padding:3px;text-align:center"><div style="height:130px;display:flex;align-items:center;justify-content:center;${own?"":"filter:brightness(0);opacity:.25"}"><img src="${OWIMG[e.ch]}" style="max-height:100%;max-width:100%;object-fit:contain"></div><div style="font-size:11px;color:#1a1a2e;font-weight:bold">${own?e.n:"？？？"}</div><div style="font-size:10px;color:${rc};font-weight:bold">${e.r}・專屬</div>${own?bt(on?"脫下":"穿上",`owExWear('${e.k}')`,0):"<small style=color:#556>未獲得</small>"}</div>`}).join("");
  const sec=`<div class=card><small>🎽 <b>專屬服裝</b>：每位角色的原本造型。穿上後立繪與地圖小人都換成這套，只有該角色能穿。角色初始外觀是底圖（內衣／泳裝），一般服裝與飾品之後再接 Q 版疊加。已收集 ${have}/${EXC.length}。</small></div><h3>🎽 專屬服裝圖鑑</h3><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">${cards}</div>`;
- const k=h.lastIndexOf('<div class=card><b>🎰');const j=h.indexOf('<h3>🧑 角色圖鑑</h3>');
- return j>0?h.slice(0,j)+sec+h.slice(j):h+sec};
+ const t0=h.indexOf('<div class=card>');h=t0>=0?h.slice(0,t0)+st+h.slice(t0):st+h;const j2=h.indexOf('<h3>🧑 角色圖鑑</h3>');return j2>0?h.slice(0,j2)+sec+h.slice(j2):h+sec};
+owStarter=function(k){const o=G.ow,i=OWCS.findIndex(c=>c.k0==k);if(o.starter||i<0)return;o.starter=1;owGive(i);o.o=i;o.ex=null;OW.sc={};M="已選擇初始角色【"+OWCS[i][0]+"】";draw()};
 // 走路：底圖Q版用專屬走路圖（站立／邁步，右步為左右翻轉）
 const WI={};const wimg=k=>{if(!WI[k]){const im=new Image();im.onload=()=>{OW.sc={};try{owPrev()}catch(e){}};im.src=OWQ[k];WI[k]=im}return WI[k]};
 const CX={};const cxOf=(k,im)=>{if(CX[k]!=null)return CX[k];const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext("2d");x.drawImage(im,0,0);const h=Math.floor(c.height*.5),d=x.getImageData(0,0,c.width,h).data;let sx=0,n=0;for(let y=0;y<h;y++)for(let X=0;X<c.width;X++)if(d[(y*c.width+X)*4+3]>128){sx+=X;n++}return CX[k]=n?sx/n/c.width:.5};
