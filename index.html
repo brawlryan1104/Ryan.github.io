@@ -4177,6 +4177,18 @@ owDraw=function(tm){
     c.font="10px sans-serif";c.textAlign="left";c.fillStyle=e<=15?"#ff6b6b":"#e8ecf8";c.fillText("⚡ 能量 "+Math.round(e)+"%",x,y-2);
     c.fillStyle="#333a50";c.fillRect(x,y+2,w,6);
     c.fillStyle=e>50?"#5fd36b":e>20?"#f2c14e":"#ff5a5a";c.fillRect(x,y+2,Math.round(w*e/100),6)}catch(e){}};
+// ======== 精緻訓練家氣息提示（距離15格內）========
+function rareNear(){if(!OW||!OW.E)return null;let b=null,bd=15;for(const e of OW.E){if(!e.rare||(typeof owGone=="function"&&owGone(e)))continue;const d=Math.hypot(e.x-OW.px,e.y-OW.py);if(d<bd){bd=d;b=e}}return b?{e:b,d:bd}:null}
+const _owUpd_rn=owUpd;
+owUpd=function(dt){const r=_owUpd_rn.apply(this,arguments);
+  try{if(S=="world"){const n=rareNear();OW.rn=n;if(n&&!OW.rnf){OW.rnf=1;owMsg("✨ 強大的訓練家的氣息…")}if(!n)OW.rnf=0}}catch(e){}
+  return r};
+const _owDraw_rn=owDraw;
+owDraw=function(tm){_owDraw_rn.apply(this,arguments);
+  try{const n=OW.rn;if(!n)return;const c=OW.cx,a=.65+.35*Math.sin(Date.now()/250),t="✨ 強大的訓練家的氣息…";
+    c.save();c.globalAlpha=a;c.font="bold 13px sans-serif";c.textAlign="center";const w=c.measureText(t).width+16;
+    c.fillStyle="rgba(40,10,60,.85)";c.fillRect(176-w/2,28,w,22);c.fillStyle="#ffd86b";c.fillText(t,176,44);
+    c.font="10px sans-serif";c.fillStyle="#e8d8ff";c.fillText("距離約 "+Math.round(n.d)+" 格",176,62);c.restore()}catch(e){}};
 
 draw();
 </script></body></html>
