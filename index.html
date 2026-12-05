@@ -4120,6 +4120,13 @@ owCos=function(){mig();let h=_c();const o=G.ow;o.mq=o.mq||{};
  const sec=`<div class=card><b>任務獎勵</b><br>`+OWMS.map((m,i)=>`<small>${m[3]}（${Math.min(o[m[0]]||0,m[1])}/${m[1]}）獎金 $${RW[i]} ${o.mq[i]?"✅":""}</small>`).join("<br>")+`</div>`;
  return h.replace(/<div class=card><b>稀有任務服.<\/b>[\s\S]*?<\/div>/,sec)};
 }
+// ======== 地圖NPC：全部換成額外8個Q版造型 ========
+{
+const NQ=["qm1","qm2","qm3","qm4","qm5","qm6","qf1","qf2"];
+const npcPal=id=>["#ffffff","#8888cc","#444466","#cccccc","#f2c9a0","","q:"+NQ[((id|0)*7+3)%8]];
+const fixE=()=>{if(OW&&OW.E)OW.E.forEach(e=>{if(e.pal&&!e.it&&!(e.pal[6]||"").startsWith("q:"))e.pal=npcPal(e.id)})};
+const _in=owInit;owInit=function(){const r=_in.apply(this,arguments);fixE();return r};
+}
 
 draw();
 </script></body></html>
