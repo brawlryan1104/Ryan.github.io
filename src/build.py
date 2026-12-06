@@ -20,7 +20,7 @@ R=[('function daTake(i){const g=daG(),e=DA.caught[i];let txt="";if(e){const m=ne
 ('const s=2.8*dt/1000','const s=1.9*dt/1000',1),
 ('if(e.tm>2000){e.st=0','if(e.tm>1500){e.st=0',1),
 ('Math.random()<.0003*dt*.06','Math.random()<.00005*dt*.06*(O3&&O3.hv?1:1)',1),
-('<head>','<head><script>window.GAME_VER=122;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script>',1),
+('<head>','<head><script>window.GAME_VER=123;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script>',1),
 ('i<2600&&n<50;i++','i<9000&&n<90;i++',1),
 ('const OWN=320,','const OWN=720,',1),
 ('for(let i=0;i<4500&&E.length<420;i++)','for(let i=0;i<19000&&E.length<1700;i++)',1),
@@ -34,5 +34,16 @@ for a,b,n in R:
 layers=[open('layers/'+f,encoding='utf8').read() for f in sys.argv[1:]]
 end='\ndraw();\n</script>';assert s.count(end)==1
 s=s.replace(end,'\n'+'\n'.join(layers)+end)
+# 圖片外移：內嵌 data:image 轉成 ../assets/<hash>.webp|jpg（相同內容只存一份）
+import base64,hashlib,os
+os.makedirs('../assets',exist_ok=True);keep=set()
+def ext(m):
+    t,d=m.group(1),m.group(2);b=base64.b64decode(d);n=hashlib.sha1(b).hexdigest()[:12]+('.webp' if t=='webp' else '.jpg' if t=='jpeg' else '.'+t)
+    keep.add(n);fp='../assets/'+n
+    if not os.path.exists(fp):open(fp,'wb').write(b)
+    return 'assets/'+n
+s=re.sub(r'data:image/(webp|jpeg|png);base64,([A-Za-z0-9+/=]+)',ext,s)
+for f in os.listdir('../assets'):
+    if f not in keep:os.remove('../assets/'+f)
 open('../index.html','w',encoding='utf8').write(s)
 open('chk.js','w',encoding='utf8').write(re.findall(r'<script>(.*?)</script>',s,re.S)[-1])

@@ -3,7 +3,7 @@
 線上：https://lintzen1104.github.io/Ryan-RPG/　（GitHub Pages 直接發佈根目錄 `index.html`）
 
 ## 結構
-- `index.html`：**建置產物，不要手改**。
+- `index.html`、`assets/`：**建置產物，不要手改**。建置時會把所有內嵌 data:image 圖片外移成 `assets/<hash>.webp|jpg`（內容相同只存一份、舊圖自動清掉），所以遊戲必須用 http(s) 開啟（file:// 會讓 canvas 讀圖失敗）。
 - `src/base.html`：原始大檔（含舊程式與內嵌圖）。
 - `src/layers/*.js`：功能層，依 `src/build.sh` 列出的順序疊加到 base 後面；**後面的同名函式／變數會覆寫前面的**。新功能請新增或修改 layer，不要動 index.html。
 - `src/build.py`：對 base.html 做「精確字串取代」(`R` 清單，每筆需符合指定次數，否則建置失敗)，再附加 layers。`window.GAME_VER=N` 在這裡改版號。
@@ -15,7 +15,7 @@
 2. `src/build.sh` → 必須印出 `SYNTAX_OK`。
 3. `python3 tests/smoke.py` → 必須 `PASS`。
 4. 在 `src/build.py` 把 `GAME_VER` +1（頁面靠它提示更新），重新建置。
-5. commit 並 push 到 main（index.html 與 src 一起提交）。
+5. commit 並 push 到 main（index.html、assets、src 一起提交）。
 
 ## 重點約定
 - 存檔 = `G` 物件的 JSON（金錢、team、mons、dex、ow…）。**不得改變既有欄位意義**，只能新增欄位，舊存檔要能讀。
