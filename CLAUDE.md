@@ -1,0 +1,27 @@
+# Ryan-RPG（寶可夢風 RPG，單檔網頁遊戲）
+
+線上：https://lintzen1104.github.io/Ryan-RPG/　（GitHub Pages 直接發佈根目錄 `index.html`）
+
+## 結構
+- `index.html`：**建置產物，不要手改**。
+- `src/base.html`：原始大檔（含舊程式與內嵌圖）。
+- `src/layers/*.js`：功能層，依 `src/build.sh` 列出的順序疊加到 base 後面；**後面的同名函式／變數會覆寫前面的**。新功能請新增或修改 layer，不要動 index.html。
+- `src/build.py`：對 base.html 做「精確字串取代」(`R` 清單，每筆需符合指定次數，否則建置失敗)，再附加 layers。`window.GAME_VER=N` 在這裡改版號。
+- `src/tools/`：產圖／存檔腳本（需要使用者上傳的原圖，平常用不到）。`layer_outfit2.js`、`layer_chars2.js` 是由它們產生的。
+- `tests/smoke.py`：冒煙測試。
+
+## 發佈流程（每次改完都要做）
+1. 改 `src/layers/*.js`（或 `src/build.py` 的 R）。
+2. `src/build.sh` → 必須印出 `SYNTAX_OK`。
+3. `python3 tests/smoke.py` → 必須 `PASS`。
+4. 在 `src/build.py` 把 `GAME_VER` +1（頁面靠它提示更新），重新建置。
+5. commit 並 push 到 main（index.html 與 src 一起提交）。
+
+## 重點約定
+- 存檔 = `G` 物件的 JSON（金錢、team、mons、dex、ow…）。**不得改變既有欄位意義**，只能新增欄位，舊存檔要能讀。
+- 服裝：`OWOR`（清單）／`OWOBY`／`OWIMG`；任務獎勵 `OWRW` 每個 `OWMS` 索引必須指向存在的服裝。
+- 騎乘：24 種坐騎分陸／水／空，每類一隻出戰 (`o.pk`)，騎乘時不播走路動畫（`layer_ride2.js`）。
+- 地圖是 3D（`layer_o3d.js`），舊 2D 繪製仍在 base 內。
+- 難度調整集中在 `layer_easy.js`。
+- 沒有網路套件安裝；測試用 Playwright + Chromium（雲端環境已預裝）。
+- 手機與電腦都可能下指令：開工前先 `git pull`，收工一定 push。

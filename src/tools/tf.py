@@ -1,0 +1,18 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':480,'height':900})
+    errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:m.type=='error' and errs.append(m.text))
+    pg.route('**/*',lambda r:r.fulfill(path='/home/claude/w2/ph.png',content_type='image/png') if r.request.url.endswith('.png') and ('sprites' in r.request.url or 'pokedex' in r.request.url) else r.continue_())
+    pg.goto('file:///home/claude/w2/v59.html');pg.wait_for_timeout(1500)
+    pg.evaluate("()=>{G.team=[newMon(25,40).u];G.balls.b=10;G.sta=10;G.ow={};O3.fixdk=0;go('world')}");pg.wait_for_timeout(800)
+    pg.evaluate("()=>{OW.px=232.5;OW.py=241.5;OW.cd=0;OW.W.length=0;for(let i=0;i<4;i++){const f=wildFoe(0);OW.W.push({f,x:OW.px+(i-1.5)*2,y:OW.py-5-i,a:0,vx:0,vy:0,t:99999})}O3.yaw=0;O3.tg=OW.W[0];window.HW=OW.W.length;o3Battle(OW.W[0])}");pg.wait_for_timeout(1500)
+    print(pg.evaluate("()=>JSON.stringify({fb:!!O3.fb,W:OW.W.length,hid:O3.fb&&O3.fb.hid.length,mv:O3.fb&&O3.fb.mv})"))
+    pg.evaluate("()=>{fbUse(0);fbUse(1)}");pg.wait_for_timeout(450)
+    pg.screenshot(path='/home/claude/w2/fb1.png')
+    pg.wait_for_timeout(2500)
+    pg.screenshot(path='/home/claude/w2/fb2.png')
+    print(pg.evaluate("()=>JSON.stringify({tel:!!O3.fb&&!!O3.fb.tel,fhp:O3.fb&&O3.fb.w.f.hp,mhp:G.mons[G.team[0]].hp})"))
+    pg.evaluate("()=>{const b=O3.fb;b.w.f.hp=1;fbUse(2)}");pg.wait_for_timeout(1800)
+    print(pg.evaluate("()=>JSON.stringify({fb:!!O3.fb,W:OW.W.length,money:G.money,lock:OW.lock})"))
+    print(errs)
+    b.close()
