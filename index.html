@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=115;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=116;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -5597,8 +5597,8 @@ window.o3MvOpen=function(){if(O3.fb){o3Toast("對戰中無法更換招式");retu
 // ===== 3D競技場：開局難度略微下調（僅第一區前約 3 分鐘，逐漸回到原本強度）=====
 {
 const early=r=>r&&r.zi==0&&r.loop==0?Math.max(0,1-r.t/180):0;
-const _mk=a3Mk;a3Mk=function(r,id,role,x,z,o){const e=_mk(r,id,role,x,z,o),k=early(r);if(k>0&&role!="B"){const f=1-.25*k;e.hp*=f;e.mx*=f}return e};
-const _hu=a3Hurt;a3Hurt=function(d,t,from){const r=A3&&A3.run,k=early(r);return _hu(k>0?d*(1-.2*k):d,t,from)};
+const _mk=a3Mk;a3Mk=function(r,id,role,x,z,o){const e=_mk(r,id,role,x,z,o),k=early(r);let f=.9;if(k>0&&role!="B")f*=1-.25*k;e.hp*=f;e.mx*=f;return e};
+const _hu=a3Hurt;a3Hurt=function(d,t,from){const r=A3&&A3.run,k=early(r);return _hu(d*.9*(k>0?1-.2*k:1),t,from)};
 const _sp=a3SpawnOne;a3SpawnOne=function(r,role,x,z,o){if(!role&&x==null&&Math.random()<.18*early(r))return null;return _sp(r,role,x,z,o)};
 }
 // ===== 大地圖：PP 會緩慢自然恢復（約每 25 秒、每個招式回 1 點，隊伍全員適用）=====
