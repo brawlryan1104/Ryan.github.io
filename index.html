@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=121;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=122;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -2931,7 +2931,7 @@ for(const[,k,e]of L){if(k==0){const sx=X(e.x),sy=Y(e.y);if(e.it&&e.ch){const b=M
 else{sh(sx,sy+5,9);owPut(c,owSpr(e.pal,e.dir,e.st==2?(Math.floor(tm/150)%2?1:2):0),sx-12,sy-26,e.dir==3);if(e.st==1){c.font="20px serif";c.textAlign="center";c.fillText("❗",sx,sy-30)}}}
 else if(k==1){const f=e.f,lg=LG.includes(f.id),im=owIm(f.id,f.s?1:0),sx=X(e.x),sy=Y(e.y),z=lg?46:34,b=(e.vx||e.vy)?Math.abs(Math.sin(tm/130))*3:0;sh(sx,sy+4,z/3);if(lg){c.fillStyle=`rgba(255,220,90,${.25+.15*Math.sin(tm/250)})`;c.beginPath();c.arc(sx,sy-z/3,z/1.6,0,6.3);c.fill()}
 if(im.complete&&im.naturalWidth)c.drawImage((c.imageSmoothingEnabled=true,im),sx-z/2,sy+6-z-b,z,z);else{c.fillStyle="#f55";c.beginPath();c.arc(sx,sy-10,9,0,6.3);c.fill()}c.font="bold 9px sans-serif";c.textAlign="center";c.fillStyle="#fff";c.strokeStyle="#000";c.lineWidth=2.5;c.strokeText("Lv"+f.L+(f.s?"✨":""),sx,sy-z+2);c.fillText("Lv"+f.L+(f.s?"✨":""),sx,sy-z+2)}
-else{const cs=owCs();const rd=G.ow.m||0;sh(176,181+(rd==2?10:0),9+(rd==2?3:0));owRideFx(c,rd,tm);if(cs[3]){const r=22+3*Math.sin(tm/250),g=c.createRadialGradient(176,168,4,176,168,r);g.addColorStop(0,cs[3]+"99");g.addColorStop(1,cs[3]+"00");c.fillStyle=g;c.fillRect(140,130,72,72)}owPut(c,owSpr(cs[2],OW.dir,OW.moving?(Math.floor(OW.an/140)%2?1:2):0),164,150-owRz(rd)+(OW.moving?-Math.abs(Math.sin(OW.an/140))*1.5:0),OW.dir==3)}}
+else{const cs=owCs();const rd=G.ow.m||0;sh(176,181+(rd==2?10:0),9+(rd==2?3:0));owRideFx(c,rd,tm);if(cs[3]){const r=22+3*Math.sin(tm/250),g=c.createRadialGradient(176,168,4,176,168,r);g.addColorStop(0,cs[3]+"99");g.addColorStop(1,cs[3]+"00");c.fillStyle=g;c.fillRect(140,130,72,72)}owPut(c,owSpr(cs[2],OW.dir,OW.moving&&!rd?(Math.floor(OW.an/140)%2?1:2):0),164,150-owRz(rd)+(OW.moving&&!rd?-Math.abs(Math.sin(OW.an/140))*1.5:0),OW.dir==3)}}
 const dk=OW.dk;if(dk>0){const g=c.createRadialGradient(176,168,36,176,168,200);g.addColorStop(0,"rgba(8,16,48,"+dk*.25+")");g.addColorStop(1,"rgba(8,16,48,"+Math.min(.8,dk*1.3)+")");c.fillStyle=g;c.fillRect(0,0,352,352);c.fillStyle="#ffee88";for(let i=0;i<16;i++){const a=tm/1700+i*2.1,x=(i*77+Math.sin(a)*30+tm*.01)%352,y=(i*53+Math.cos(a*1.3)*24)%352;c.globalAlpha=.4+.4*Math.sin(tm/300+i);c.fillRect(x,y,2,2)}c.globalAlpha=1;const ss=(tm/1000)%18;if(ss<.7){c.strokeStyle="#fff";c.lineWidth=1.5;c.beginPath();c.moveTo(60+ss*300,20+ss*120);c.lineTo(40+ss*300,10+ss*120);c.stroke()}}else{for(let i=0;i<5;i++){const x=(i*91+tm*.02*(1+i%2)+Math.sin(tm/700+i)*14)%352,y=60+((i*47)%200)+Math.sin(tm/500+i*2)*10,w=Math.abs(Math.sin(tm/90+i))*3;c.fillStyle=["#ffd23c","#ff8ab8","#fff","#9cf","#f96"][i];c.fillRect(x-w,y,w,3);c.fillRect(x+1,y,w,3)}}
 if(owh(Math.floor(Date.now()/150000),0,5)<.25){c.fillStyle="rgba(20,30,60,.2)";c.fillRect(0,0,352,352);c.strokeStyle="rgba(200,225,255,.5)";c.lineWidth=1;c.beginPath();for(let i=0;i<60;i++){const x=(i*53+tm*.25)%352,y=(i*97+tm*.9)%352;c.moveTo(x,y);c.lineTo(x-2,y+9)}c.stroke()}
 const g=c.createRadialGradient(176,176,130,176,176,250);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.6)");c.fillStyle=g;c.fillRect(0,0,352,352);
@@ -5079,7 +5079,7 @@ function o3Obj(c,k,a,t,night,sky,fe){const o={},o2={},fog=sky.fog,W=O3W;
   else if(k==16)o3DenFar(c,a,t,night,fog);
   else if(k==17)o3Glint(c,a,t,night,fog);
   else if(k==11){const b=a,bp=b.pos,col=o3Ball(b.k)[0];o3P(bp[0],bp[1],bp[2],o);if(o.z<0)return;const r=Math.max(3,.2*o.k);c.save();c.translate(o.x,o.y);c.rotate(b.t*14);c.fillStyle="#fff";c.beginPath();c.arc(0,0,r,0,6.283);c.fill();c.fillStyle=col;c.beginPath();c.arc(0,0,r,Math.PI,6.283);c.fill();c.fillStyle="#222";c.fillRect(-r,-r*.1,r*2,r*.2);c.fillStyle="#fff";c.beginPath();c.arc(0,0,r*.3,0,6.283);c.fill();c.restore();if(b.sh>0){c.fillStyle="rgba(255,255,255,"+b.sh+")";c.beginPath();c.arc(o.x,o.y,r*3,0,6.283);c.fill()}}}
-function o3Player(c,t){const o={},rd=G.ow.m||0,px=OW.px,py=OW.py,gy=o3G(px,py),cs=owCs(),fr=o3Face(O3.fx,O3.fy),mv=OW.moving,an=Math.floor(OW.an/140)%2?1:2,mt=rd&&MT.find(x=>x[0]==G.ow.ma);
+function o3Player(c,t){const o={},rd=G.ow.m||0,px=OW.px,py=OW.py,gy=o3G(px,py),cs=owCs(),fr=o3Face(O3.fx,O3.fy),mv=OW.moving&&!(G.ow.m),an=Math.floor(OW.an/140)%2?1:2,mt=rd&&MT.find(x=>x[0]==G.ow.ma);
   let lift=rd==2?1.5+Math.sin(t*3)*.12:0,rideH=0;
   if(rd==2)o3Shadow(c,px,py,.55,.28);else o3Shadow(c,px,py,.45,.3);
   if(rd==1){const q=(t*1.5)%1;o3P(px,gy,py,o);if(o.z>0){c.strokeStyle="rgba(255,255,255,"+(.7-q*.6)+")";c.lineWidth=1.5;c.beginPath();c.ellipse(o.x,o.y,(.7+q*.8)*o.k,(.7+q*.8)*o.k*.38,0,0,6.283);c.stroke()}}
@@ -5629,6 +5629,22 @@ function owAl(){const r=R;r.p.forEach((a,j)=>{if(j>=r.mine&&!a.dead)r.q.push(()=
 // ===== 魄力之盾出現頻率 -20%（每次門檻觸發有 20% 機率不展開盾）=====
 {const _h=owHitB;owHitB=function(a,mv,k){const r=R,b=r&&r.b;if(!b)return _h(a,mv,k);const s1=b.s1,s2=b.s2,L=r.log.length;_h(a,mv,k);
   if((!s1&&b.s1||!s2&&b.s2)&&Math.random()<.2){b.sh=0;b.sm=0;for(let i=L;i<r.log.length;i++)if(/魄力之盾展開了/.test(r.log[i]))r.log[i]="💢 極巨寶可夢氣勢高漲！（這次沒有展開盾）"}}}
+
+// 騎乘：海陸空各選一隻出戰，切換只在「步行→陸→水→空」之間循環；騎乘時不做走路動作
+{
+const kindOf=id=>{const m=MT.find(x=>x[0]==id);return m?m[1]:-1};
+const pick=k=>{const o=owMo();o.pk=o.pk||{};let id=o.pk[k];if(!(id&&o.mt.includes(id)&&kindOf(id)==k)){const l=MT.find(x=>x[1]==k&&o.mt.includes(x[0]));id=l?l[0]:0;if(id)o.pk[k]=id}return id};
+const _mount=owMount;
+owMount=function(id){const o=owMo(),k=kindOf(id);if(k>=0&&o.mt.includes(id)){o.pk=o.pk||{};o.pk[k]=id}return _mount(id)};
+owRide=function(){const o=owMo();if(!o.mt.length){owMsg("🏇 還沒有坐騎，請到「🏇 騎乘抽獎」抽取！");return}
+ const seq=[0,1,2].map(pick).filter(x=>x);const i=o.m?seq.indexOf(o.ma):-1;
+ if(i+1>=seq.length)owDismount();else owMount(seq[i+1])};
+owPk=function(id){const o=owMo(),k=kindOf(id);if(k<0||!o.mt.includes(id))return;o.pk=o.pk||{};o.pk[k]=id;if(S=="owride")draw()};
+const _r2=owRide2;
+owRide2=function(){const o=owMo();[0,1,2].forEach(pick);let h=_r2();
+ h=h.replace(/(<button[^>]*onclick="owMount\((\d+)\)">[^<]*<\/button>)/g,(m,b,id)=>{const on=o.pk[kindOf(+id)]==+id;return b+` <button style="padding:2px 6px;font-size:12px;${on?"background:#fc3;color:#000":""}" onclick="owPk(${id})">${on?"★出戰":"☆設為出戰"}</button>`});
+ return h.replace("<small>在地圖按","<small>海／陸／空各選一隻「★出戰」，地圖按「騎乘切換」只會在 步行→陸→水→空 之間切換（騎乘時角色不會做走路動作）。在地圖按")};
+}
 
 draw();
 </script></body></html>
