@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=116;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
+<!DOCTYPE html><html lang="zh-Hant"><head><script>window.GAME_VER=117;(function(){try{if(location.protocol=="file:")return;var u=location.href.split("?")[0].split("#")[0];fetch(u+"?_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/GAME_VER=(\d+)/.exec(t);if(m&&+m[1]>window.GAME_VER&&!sessionStorage.getItem("gvr"+m[1])){sessionStorage.setItem("gvr"+m[1],1);location.replace(u+"?v="+m[1]+"&_="+Date.now())}}).catch(function(){})}catch(e){}})()</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>寶可夢 RPG v56</title>
 <style>
 body{margin:auto;font:15px system-ui,sans-serif;background:#1b1f2a;color:#eee;padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px));max-width:560px}
 button{background:#3a4560;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:3px;font-size:15px}
@@ -5603,6 +5603,29 @@ const _sp=a3SpawnOne;a3SpawnOne=function(r,role,x,z,o){if(!role&&x==null&&Math.r
 }
 // ===== 大地圖：PP 會緩慢自然恢復（約每 25 秒、每個招式回 1 點，隊伍全員適用）=====
 setInterval(()=>{try{if(S!="world"||!G.team)return;for(const u of G.team){const m=G.mons[u];if(!m||!m.pp)continue;for(const k in m.pp)if(m.pp[k]>0)m.pp[k]--}}catch(e){}},25000);
+// ===== 極巨大冒險：對手微調 + 隊友更聰明 =====
+{
+const _d=owDmg;owDmg=function(a,d,mv,k){const x=_d(a,d,mv,k);return R&&R.da&&R.b===a?Math.max(1,Math.floor(x*.88)):x};
+const _b=daBattle;daBattle=function(){_b.apply(this,arguments);try{if(R&&R.da&&R.b){R.b.hp=R.b.mx=Math.round(R.b.mx*.92)}}catch(e){}};
+}
+function owSmart(a,v){const t=ty(R.b.m.id),st=ty(a.m.id);
+  const sc=x=>x[2]>0?x[2]*eff(x[1],t)*(st.includes(x[1])?1.5:1):-1;
+  const L=v.filter(x=>!x[3]&&x[2]>0).sort((p,q)=>sc(q)-sc(p));
+  if(!L.length)return v[0];
+  // 避開無效招式；多數時候選最強，偶爾選第二強增加變化
+  const ok=L.filter(x=>eff(x[1],t)>0);const P=ok.length?ok:L;
+  return P.length>1&&Math.random()<.12?P[1]:P[0]}
+function owAl(){const r=R;r.p.forEach((a,j)=>{if(j>=r.mine&&!a.dead)r.q.push(()=>{
+  // 極巨化：有剋制招式時積極使用；回合還很多時也會在中盤使用
+  if(!r.dmU&&!a.dm&&!a.remote&&!a.dead&&(owSE(a)?Math.random()<.9:r.turns<=9&&Math.random()<.4)){r.dmU=1;a.dm=3;a.hp*=2;a.mx*=2;r.log.push(`🔥 ${a.n}使用了共用的極巨能量，極巨化了！`);r.fx.adx=j}
+  const v=owMv(a);
+  if(a.remote&&DA&&DA.net&&DA.net.fc){const c=DA.net.fc;DA.net.fc=null;if(c.dx&&!a.dm){a.dm=3;a.hp*=2;a.mx*=2;r.log.push(a.n+"極巨化了！")}const w=owMv(a)[c.i]||v[0];if(w[3]=="g"){r.guard=2;r.log.push(a.n+"使用了極巨防壁！")}else owHitB(a,w,1)}
+  else{
+    // 隊友血量低且極巨化中、本隊領頭血量也低時：偶爾用極巨防壁保護
+    const g=v.find(x=>x[3]=="g"),lead=r.p[r.act];
+    if(g&&lead&&!lead.dead&&lead.hp<lead.mx*.35&&Math.random()<.5){r.guard=2;r.log.push(a.n+"使用了極巨防壁！")}
+    else owHitB(a,owSmart(a,v),1)}
+})});r.q.push(owBoss,owTurn)}
 
 draw();
 </script></body></html>
